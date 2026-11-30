@@ -186,3 +186,16 @@ html:not(.js) .site-header .nav .menu-toggle{display:none}
 .kicker:not(.light){color:#7b4c17}
 .legal-note{color:#64504a}
 footer .footer-grid p a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0}
+
+/* SEO / AEO / GEO : réponses directes et lisibles */
+.answer-hub{background:#fff}
+.answer-hub-intro{max-width:760px;margin:0 auto 30px;text-align:center;color:var(--muted)}
+.answer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.answer-card{border:1px solid var(--line);border-radius:24px;padding:24px;background:var(--cream);box-shadow:0 10px 28px rgba(85,35,28,.06)}
+.answer-card h3{margin-top:0;font-size:1.28rem}
+.answer-card p{margin:.65rem 0;color:#5a4a46}
+.answer-card strong{color:var(--ink)}
+.answer-card.source-card{background:#fff}
+.answer-hub-more{text-align:center;margin:30px 0 0}
+@media (max-width:900px){.answer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.answer-grid{grid-template-columns:1fr}.answer-card{padding:20px;border-radius:20px}}
