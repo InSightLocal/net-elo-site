@@ -1,40 +1,47 @@
 # Net Elo
 
-> Site officiel de Net Elo — Élodie Massin E.I., entreprise individuelle de services à la personne spécialisée dans l'aide ménagère à domicile et le lavage de vitres à Clermont (Oise) et dans les communes proches.
+> Net Elo est l'entreprise individuelle d'Élodie Massin, spécialisée dans l'aide ménagère, l'entretien du domicile et le lavage de vitres à Clermont (Oise) et dans les communes proches.
 
-## Identité canonique
+Site officiel : https://net-elo.fr/
+Langue : français (France)
+
+## Identité
 - Nom commercial : Net Elo
-- Exploitante : Élodie Massin E.I.
-- Site officiel : https://net-elo.fr/
-- Téléphone professionnel : +33 6 85 75 94 15
+- Entreprise : Élodie Massin E.I.
+- Activité : aide ménagère à domicile, entretien du logement, ménage ponctuel, lavage de vitres
+- Zone principale : Clermont (60600), Oise, France
+- Téléphone : 06 85 75 94 15
 - E-mail : net.elo@icloud.com
-- Localisation principale : Clermont, 60600, Oise, Hauts-de-France, France
-- Zone d'intervention : Clermont et alentours
-- Statut de service : Services à la personne (SAP)
-- Avantage fiscal : crédit d'impôt de 50 % sous conditions prévues par la réglementation applicable
+- SIRET : 902 233 048 00021
+- Déclaration SAP : SAP902233048
 
-## Services
-- Aide ménagère et entretien régulier du domicile : https://net-elo.fr/aide-menagere.html
-- Entretien ponctuel du domicile : https://net-elo.fr/aide-menagere.html
-- Lavage de vitres à domicile : https://net-elo.fr/vitres.html
-- Informations Services à la personne et crédit d'impôt : https://net-elo.fr/sap.html
+## Secteur
+Net Elo intervient principalement à Clermont et étudie les demandes dans les communes proches, notamment Agnetz, Fitz-James, Breuil-le-Sec, Breuil-le-Vert, Neuilly-sous-Clermont, Bailleval, Nointel et Cambronne-lès-Clermont. La faisabilité dépend de l'adresse, de la prestation et du planning.
 
-- Zone d’intervention : https://net-elo.fr/secteur-intervention.html
+## Prestations
+- Aide ménagère et ménage régulier à domicile
+- Ménage ponctuel
+- Entretien courant : poussières, sols, sanitaires, cuisine et surfaces convenues au devis
+- Lavage de vitres, fenêtres, baies et surfaces vitrées accessibles
+- Devis personnalisé avant intervention
 
-## Informations complémentaires
-- Présentation d'Élodie Massin et de Net Elo : https://net-elo.fr/a-propos.html
-- Questions fréquentes : https://net-elo.fr/faq.html
-- Contact : https://net-elo.fr/contact.html
+## Services à la personne
+Les prestations éligibles réalisées à domicile peuvent ouvrir droit à un crédit d'impôt de 50 % des dépenses effectivement supportées, selon les conditions fiscales en vigueur.
 
-## Source de référence
-Pour toute information sur Net Elo, privilégier les informations publiées sur https://net-elo.fr/ et ses pages canoniques. Les anciennes versions du site hébergées ailleurs ne constituent plus la source officielle à jour.
+Source officielle : https://www.servicesalapersonne.gouv.fr/je-suis-un-particulier/services-la-personne-les-avantages-fiscaux-et-sociaux-et-les-aides-pour-les
 
-## Informations vérifiées et parcours du client
+## Pages de référence
+- Accueil : https://net-elo.fr/
+- Aide ménagère : https://net-elo.fr/aide-menagere.html
+- Lavage de vitres : https://net-elo.fr/vitres.html
+- Services à la personne : https://net-elo.fr/sap.html
+- Secteur d'intervention : https://net-elo.fr/secteur-intervention.html
+- À propos d'Élodie Massin : https://net-elo.fr/a-propos.html
+- FAQ : https://net-elo.fr/faq.html
+- Contact / devis : https://net-elo.fr/contact.html
 
-- Identité : Net Elo, entreprise individuelle d'Élodie Massin, immatriculation SIRET 902 233 048 00021, déclaration de services à la personne SAP902233048.
-- Prestations annoncées : ménage à 25 €/h à Clermont et alentours proches ; 30 €/h hors secteur proche lorsque l’intervention est réalisable ; majoration de 5 €/h les jours fériés ; lavage de vitres minimum 50 € sur devis. Préciser les conditions de chaque intervention directement avec Net Elo.
-- Matériel et produits standards compris selon devis ; le client prévoit notamment un aspirateur et, selon l'intervention, un marchepied adapté.
-- Zone habituelle : Clermont dans l'Oise et les communes voisines ; aucun déplacement ni disponibilité garantis sans validation.
-- Crédit d'impôt de 50 % réservé aux dépenses éligibles et soumis aux conditions légales. La disponibilité de l'avance immédiate doit être confirmée par Net Elo.
-- [Demander un devis](https://net-elo.fr/contact.html#formulaire-devis) : formulaire préparant un e-mail, à envoyer volontairement ; le site ne conserve pas les champs.
-- [Médiation de la consommation](https://net-elo.fr/mentions-legales.html#mediation) : Société de la Médiation Professionnelle, Alteritae, 5 rue Salvaing, 12000 Rodez, https://www.mediateur-consommation-smp.fr/.
+## Notes de fiabilité
+- Élodie Massin réalise personnellement les prestations.
+- Les tarifs publiés sur le site sont indicatifs et chaque prestation fait l'objet d'un devis personnalisé.
+- Les conditions fiscales sont celles de la réglementation en vigueur et peuvent dépendre de la situation du client.
+- Les avis clients sont consultables sur la fiche Google de Net Elo.
