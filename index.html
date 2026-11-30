@@ -38,6 +38,7 @@
   "email": "net.elo@icloud.com",
   "priceRange": "25 € / h à Clermont et alentours proches ; 30 € / h hors secteur proche selon faisabilité ; majoration de 5 € / h les jours fériés ; vitres minimum 50 € sur devis",
   "description": "Aide ménagère à domicile, entretien du logement et lavage de vitres à Clermont (Oise) et alentours.",
+  "founder": {"@id": "https://net-elo.fr/#elodie-massin"},
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Clermont",
@@ -135,6 +136,79 @@
   }
 }
 </script>
+
+<script type="application/ld+json" id="net-elo-entity-schema">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://net-elo.fr/#website",
+      "url": "https://net-elo.fr/",
+      "name": "Net Elo",
+      "inLanguage": "fr-FR",
+      "publisher": {"@id": "https://net-elo.fr/#business"}
+    },
+    {
+      "@type": "Person",
+      "@id": "https://net-elo.fr/#elodie-massin",
+      "name": "Élodie Massin",
+      "jobTitle": "Aide ménagère indépendante",
+      "worksFor": {"@id": "https://net-elo.fr/#business"},
+      "url": "https://net-elo.fr/a-propos.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" id="net-elo-home-faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://net-elo.fr/#reponses-rapides",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qui est Net Elo à Clermont ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Net Elo est l’entreprise individuelle d’Élodie Massin, professionnelle indépendante de l’aide ménagère et de l’entretien du domicile basée à Clermont dans l’Oise. Élodie intervient elle-même chez ses clients pour les prestations de ménage et de lavage de vitres."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quels services propose Net Elo ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Net Elo propose l’aide ménagère à domicile, l’entretien courant du logement, le ménage ponctuel et le lavage de vitres accessibles avec du matériel professionnel adapté. Chaque prestation fait l’objet d’un devis personnalisé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où intervient Net Elo ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Net Elo intervient principalement à Clermont et étudie les demandes dans les communes proches, notamment Agnetz, Fitz-James, Breuil-le-Sec, Breuil-le-Vert, Neuilly-sous-Clermont, Bailleval, Nointel et Cambronne-lès-Clermont. La faisabilité est confirmée selon l’adresse et le planning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les prestations Net Elo peuvent-elles ouvrir droit au crédit d’impôt ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les prestations éligibles de services à la personne réalisées à domicile peuvent ouvrir droit à un crédit d’impôt de 50 % des dépenses effectivement supportées, selon les conditions fiscales en vigueur."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment demander un devis à Net Elo ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le devis peut être demandé depuis net-elo.fr, par téléphone au 06 85 75 94 15 ou par e-mail à net.elo@icloud.com. La commune, le type de logement, la prestation et la fréquence souhaitée permettent de préparer la proposition."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="site-header"><div class="wrap nav"><a class="brand" href="./" aria-label="Net Elo, retour à l’accueil"><img class="brand-logo" src="/logo-net-elo.webp" width="720" height="720" alt="Net Elo – aide ménagère et lavage de vitres à Clermont" decoding="async"></a><button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-navigation"><span>Menu</span><span aria-hidden="true">☰</span></button><nav id="site-navigation" class="site-navigation" aria-label="Navigation principale"><a href="./" aria-current="page">Accueil</a><a href="aide-menagere.html">Aide ménagère</a><a href="vitres.html">Vitres</a><a href="sap.html">Crédit d’impôt</a><a href="secteur-intervention.html">Secteur</a><a href="a-propos.html">À propos</a><a href="./#avis">Avis Google</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav><a class="btn primary nav-quote" href="contact.html">Devis gratuit ✦</a></div></header>
@@ -161,7 +235,7 @@
 <div class="cards">
 <article class="card"><div class="visual service-image"><img src="/illustration-aide-menagere.webp" alt="Entretien des sanitaires et du logement par Net Elo" loading="lazy" decoding="async" width="800" height="600"></div><h3>Aide ménagère à domicile</h3><p>Entretien courant du logement : poussières, sols, sanitaires, cuisine, surfaces et tâches convenues au devis.</p><a class="text-link" href="aide-menagere.html">Découvrir le ménage à domicile →</a></article>
 <article class="card"><div class="visual service-image"><img src="/illustration-lavage-vitres.webp" alt="Lavage de vitres avec un mouilleur et du matériel professionnel Net Elo" loading="lazy" decoding="async" width="800" height="600"></div><h3>Lavage de vitres</h3><p>Vitres, fenêtres, baies et surfaces vitrées accessibles, avec matériel professionnel adapté.</p><a class="text-link" href="vitres.html">Découvrir le lavage de vitres →</a></article>
-<article class="card"><div class="visual service-image"><img src="/illustration-entretien-domicile.svg?v=20261101" alt="Illustration d’un intérieur avec du matériel d’entretien" loading="lazy" decoding="async" width="1000" height="760"></div><h3>Entretien du domicile</h3><p>Nettoyage régulier ou ponctuel, organisé selon vos besoins et votre rythme de vie.</p><a class="text-link" href="aide-menagere.html">Découvrir l’entretien du domicile →</a></article>
+<article class="card"><div class="visual service-image"><img src="/illustration-entretien-domicile.webp?v=20261130" alt="Illustration d’un intérieur avec du matériel d’entretien" loading="lazy" decoding="async" width="1000" height="760"></div><h3>Entretien du domicile</h3><p>Nettoyage régulier ou ponctuel, organisé selon vos besoins et votre rythme de vie.</p><a class="text-link" href="aide-menagere.html">Découvrir l’entretien du domicile →</a></article>
 </div></div></section>
 
 <section class="section soft" id="tarifs"><div class="wrap rates-grid">
@@ -190,6 +264,47 @@
 </div></div></section>
 
 <section class="section soft" id="fonctionnement"><div class="wrap"><p class="kicker center">Comment ça se passe ?</p><h2 class="center">Un parcours simple</h2><div class="steps"><div><b>1</b><h3>Prise de contact</h3><p>Appelez ou écrivez pour expliquer vos besoins.</p></div><div><b>2</b><h3>Devis personnalisé</h3><p>Une proposition claire et sans engagement.</p></div><div><b>3</b><h3>Intervention</h3><p>La prestation est réalisée à la fréquence convenue.</p></div><div><b>4</b><h3>Suivi</h3><p>Le service peut évoluer selon vos besoins.</p></div></div></div></section>
+
+
+<section class="section answer-hub" id="reponses-rapides"><div class="wrap">
+<p class="kicker center">Réponses rapides</p>
+<h2 class="center">Net Elo en quelques réponses claires</h2>
+<p class="answer-hub-intro">Des informations courtes, vérifiables et faciles à retrouver sur l’activité de Net Elo à Clermont.</p>
+<div class="answer-grid">
+  <article class="answer-card">
+    <h3>Qui est Net Elo à Clermont ?</h3>
+    <p>Net Elo est l’entreprise individuelle d’<strong>Élodie Massin</strong>, professionnelle indépendante de l’aide ménagère et de l’entretien du domicile. Élodie réalise elle-même les interventions chez ses clients.</p>
+    <a class="text-link" href="a-propos.html">Découvrir Élodie et son parcours →</a>
+  </article>
+  <article class="answer-card">
+    <h3>Quels services sont proposés ?</h3>
+    <p><strong>Aide ménagère à domicile</strong>, entretien régulier ou ponctuel du logement et <strong>lavage de vitres</strong> accessibles avec du matériel professionnel adapté. Chaque besoin est confirmé par devis.</p>
+    <a class="text-link" href="aide-menagere.html">Voir les prestations →</a>
+  </article>
+  <article class="answer-card">
+    <h3>Dans quelles communes Net Elo intervient-elle ?</h3>
+    <p>Principalement à <strong>Clermont (Oise)</strong> et dans les communes proches : Agnetz, Fitz-James, Breuil-le-Sec, Breuil-le-Vert, Neuilly-sous-Clermont, Bailleval, Nointel et Cambronne-lès-Clermont, selon faisabilité et planning.</p>
+    <a class="text-link" href="secteur-intervention.html">Consulter le secteur →</a>
+  </article>
+  <article class="answer-card">
+    <h3>Le crédit d’impôt de 50 % est-il possible ?</h3>
+    <p>Oui, pour les <strong>prestations SAP éligibles réalisées à domicile</strong>, le crédit d’impôt peut représenter 50 % des dépenses effectivement supportées, selon les conditions fiscales en vigueur.</p>
+    <a class="text-link" href="sap.html">Comprendre le crédit d’impôt →</a>
+  </article>
+  <article class="answer-card">
+    <h3>Comment demander un devis ?</h3>
+    <p>Indiquez votre commune, le type de logement, le service recherché et la fréquence souhaitée. Net Elo vous répond ensuite avec une proposition personnalisée avant toute intervention.</p>
+    <a class="text-link" href="contact.html#formulaire-devis">Demander un devis →</a>
+  </article>
+  <article class="answer-card source-card">
+    <h3>Sources et informations officielles</h3>
+    <p>Pour les règles relatives aux services à la personne et au crédit d’impôt, Net Elo renvoie vers le portail officiel de l’État. Les avis clients restent consultables directement sur Google.</p>
+    <p><a class="text-link" href="https://www.servicesalapersonne.gouv.fr/je-suis-un-particulier/services-la-personne-les-avantages-fiscaux-et-sociaux-et-les-aides-pour-les" target="_blank" rel="noopener noreferrer">Source officielle SAP →</a></p>
+    <p><a class="text-link" href="https://share.google/2kC7WVf9bg5kU57J9" target="_blank" rel="noopener noreferrer">Voir les avis Google →</a></p>
+  </article>
+</div>
+<p class="answer-hub-more"><a class="btn outline" href="faq.html">Voir toutes les questions fréquentes</a></p>
+</div></section>
 
 <section class="section reviews-section" id="avis"><div class="wrap">
 <p class="kicker center">Avis Google</p>
