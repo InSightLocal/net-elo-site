@@ -11,7 +11,7 @@
       "telephone": "+33685759415",
       "email": "net.elo@icloud.com",
       "priceRange": "25 €/h régulier et 28 €/h ponctuel dans le secteur proche ; 30 €/h hors secteur proche selon faisabilité ; +5 €/h les jours fériés ; vitres minimum 50 € sur devis",
-      "description": "Aide ménagère à domicile, entretien du logement et lavage de vitres à Clermont (Oise) et alentours.",
+      "description": "Femme de ménage indépendante, aide ménagère à domicile et lavage de vitres à Clermont (60600), dans l’Oise, et communes proches, selon faisabilité.",
       "founder": {
         "@id": "https://net-elo.fr/#elodie-massin"
       },
@@ -183,7 +183,7 @@
     {
       "@type": "Service",
       "@id": "https://net-elo.fr/aide-menagere.html#service",
-      "name": "Femme de ménage et aide ménagère à domicile à Clermont et alentours",
+      "name": "Ménage à domicile et aide ménagère à Clermont (60600)",
       "serviceType": "Entretien du domicile et aide ménagère",
       "url": "https://net-elo.fr/aide-menagere.html",
       "provider": {
@@ -227,7 +227,7 @@
           "name": "Cambronne-lès-Clermont"
         }
       ],
-      "description": "Service de femme de ménage et aide ménagère pour l’entretien régulier ou ponctuel du domicile à Clermont et alentours.",
+      "description": "Entretien régulier ou ponctuel du logement à Clermont dans l’Oise et communes proches, réalisé par Élodie Massin, sur devis.",
       "offers": [
         {
           "@type": "Offer",
@@ -267,7 +267,7 @@
     {
       "@type": "Service",
       "@id": "https://net-elo.fr/vitres.html#service",
-      "name": "Lavage de vitres à domicile à Clermont et alentours",
+      "name": "Lavage de vitres à domicile à Clermont (Oise)",
       "serviceType": "Lavage de vitres à domicile",
       "url": "https://net-elo.fr/vitres.html",
       "provider": {
@@ -311,7 +311,7 @@
           "name": "Cambronne-lès-Clermont"
         }
       ],
-      "description": "Lavage de vitres à domicile à Clermont et alentours, sur devis.",
+      "description": "Nettoyage de fenêtres, baies et vérandas accessibles chez les particuliers à Clermont (60600) et alentours, forfait minimum 50 € sur devis.",
       "offers": {
         "@type": "Offer",
         "name": "Lavage de vitres",
