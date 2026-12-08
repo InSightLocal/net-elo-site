@@ -36,9 +36,11 @@
   "image": "https://net-elo.fr/logo-net-elo.svg",
   "telephone": "+33685759415",
   "email": "net.elo@icloud.com",
-  "priceRange": "25 € / h à Clermont et alentours proches ; 30 € / h hors secteur proche selon faisabilité ; majoration de 5 € / h les jours fériés ; vitres minimum 50 € sur devis",
+  "priceRange": "25 €/h régulier et 28 €/h ponctuel dans le secteur proche ; 30 €/h hors secteur proche selon faisabilité ; +5 €/h les jours fériés ; vitres minimum 50 € sur devis",
   "description": "Aide ménagère à domicile, entretien du logement et lavage de vitres à Clermont (Oise) et alentours.",
-  "founder": {"@id": "https://net-elo.fr/#elodie-massin"},
+  "founder": {
+    "@id": "https://net-elo.fr/#elodie-massin"
+  },
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Clermont",
@@ -104,22 +106,58 @@
     "itemListElement": [
       {
         "@type": "Offer",
-        "name": "Ménage régulier à Clermont et alentours proches, selon adresse confirmée",
-        "price": "25",
-        "priceCurrency": "EUR"
+        "name": "Ménage régulier dans le secteur proche",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 25,
+          "unitCode": "HUR",
+          "priceCurrency": "EUR"
+        },
+        "itemOffered": {
+          "@id": "https://net-elo.fr/aide-menagere.html#service"
+        },
+        "url": "https://net-elo.fr/aide-menagere.html"
       },
       {
         "@type": "Offer",
-        "name": "Ménage à domicile hors secteur proche",
-        "price": "30",
-        "priceCurrency": "EUR"
+        "name": "Ménage ponctuel dans le secteur proche",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 28,
+          "unitCode": "HUR",
+          "priceCurrency": "EUR"
+        },
+        "itemOffered": {
+          "@id": "https://net-elo.fr/aide-menagere.html#service"
+        },
+        "url": "https://net-elo.fr/aide-menagere.html"
       },
       {
         "@type": "Offer",
-        "name": "Lavage de vitres",
-        "price": "50",
-        "priceCurrency": "EUR",
-        "description": "Minimum 50 € le forfait, sur devis."
+        "name": "Ménage hors secteur proche selon faisabilité",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 30,
+          "unitCode": "HUR",
+          "priceCurrency": "EUR"
+        },
+        "itemOffered": {
+          "@id": "https://net-elo.fr/aide-menagere.html#service"
+        },
+        "url": "https://net-elo.fr/aide-menagere.html"
+      },
+      {
+        "@type": "Offer",
+        "name": "Lavage de vitres, forfait minimum sur devis",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "minPrice": 50,
+          "priceCurrency": "EUR"
+        },
+        "itemOffered": {
+          "@id": "https://net-elo.fr/vitres.html#service"
+        },
+        "url": "https://net-elo.fr/vitres.html"
       }
     ]
   },
@@ -133,7 +171,20 @@
     "email": "net.elo@icloud.com",
     "contactType": "customer service",
     "availableLanguage": "fr"
-  }
+  },
+  "alternateName": "Net Élo",
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "SIRET",
+      "value": "90223304800021"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "Déclaration SAP",
+      "value": "SAP902233048"
+    }
+  ]
 }
 </script>
 
