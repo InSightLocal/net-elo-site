@@ -40,6 +40,10 @@ Les prestations éligibles réalisées à domicile peuvent ouvrir droit à un cr
 
 Source officielle : https://www.servicesalapersonne.gouv.fr/je-suis-un-particulier/services-la-personne-les-avantages-fiscaux-et-sociaux-et-les-aides-pour-les
 
+## Exemple de coût après avantage fiscal
+Deux heures de ménage régulier dans le secteur proche confirmé au devis coûtent 50 €. Si la totalité est éligible au crédit d’impôt de 50 %, le coût après avantage fiscal est de 25 €, sous conditions et plafonds applicables. Ce n’est pas une remise immédiate automatique.
+Source : https://net-elo.fr/sap.html
+
 ## Pages de référence
 - Accueil : https://net-elo.fr/
 - Aide ménagère : https://net-elo.fr/aide-menagere.html
