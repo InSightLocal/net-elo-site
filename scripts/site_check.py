@@ -132,7 +132,35 @@ business_sources = [
     ROOT / "llms.txt", ROOT / "net-elo-structured-data.jsonld",
 ]
 joined = "\n".join(p.read_text(encoding="utf-8") for p in business_sources if p.exists())
-if re.search(r'28\s*€|"price"\s*:\s*"28"', joined): failures.append("Ancien tarif 28 € détecté")
+# The current local occasional cleaning rate is 28 EUR/hour.
+# Validate actual structured prices rather than banning the number globally.
+def offer_amount(offer):
+    spec = offer.get("priceSpecification", {})
+    return str(spec.get("price", spec.get("minPrice", offer.get("price", ""))))
+
+for filename, expected in (("aide-menagere.html", {"25", "28", "30"}), ("vitres.html", {"50"})):
+    services = [j for j in parsed[filename].jsonld if j.get("@type") == "Service"]
+    offers = services[0].get("offers", []) if services else []
+    if isinstance(offers, dict): offers = [offers]
+    if {offer_amount(o) for o in offers} != expected:
+        failures.append(f"{filename}: tarifs structurés incohérents")
+    for offer in offers:
+        spec = offer.get("priceSpecification", {})
+        if filename == "aide-menagere.html" and spec.get("unitCode") != "HUR":
+            failures.append(f"{filename}: unité horaire manquante")
+        if filename == "vitres.html" and str(spec.get("minPrice")) != "50":
+            failures.append(f"{filename}: forfait minimum 50 EUR manquant")
+home = next((j for j in parsed["index.html"].jsonld if j.get("@type") == "LocalBusiness"), {})
+catalog = home.get("hasOfferCatalog", {}).get("itemListElement", [])
+if {offer_amount(o) for o in catalog} != {"25", "28", "30", "50"}:
+    failures.append("Accueil : catalogue tarifaire incohérent")
+try:
+    global_business = next(j for j in data["@graph"] if j.get("@id") == home.get("@id"))
+    if global_business.get("hasOfferCatalog") != home.get("hasOfferCatalog"):
+        failures.append("JSON-LD global : catalogue différent de l’accueil")
+except (KeyError, StopIteration, NameError, TypeError):
+    failures.append("JSON-LD global : entreprise absente")
+
 if re.search(r"(?:lavage de vitres|vitres)[^\n]{0,100}(?:à partir de|dès)\s*30\s*€", joined, re.I): failures.append("Ancien tarif vitres 30 € détecté")
 for retired in (
     ".github/workflows/integrate-structured-data.yml",
