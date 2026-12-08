@@ -1,3 +1,5 @@
+# Net Elo — public website: search engines and AI search crawlers
+# The wildcard also permits other crawlers, including training crawlers.
 User-agent: *
 Allow: /
 
