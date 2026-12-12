@@ -15,3 +15,10 @@
 .blog-callout{padding:clamp(1rem,3vw,1.7rem);margin-block:2rem 0;border:1px solid var(--line);border-radius:1rem;background:var(--cream)}
 .blog-callout :is(h2,p):first-child{margin-top:0}
 .blog-callout p:last-child{margin-bottom:0}
+
+.blog-archive{margin-top:3rem}
+.blog-month{margin-top:1.75rem}
+.blog-month h3{margin-bottom:.8rem}
+.blog-month h4{margin:.5rem 0;font-size:1.14rem;line-height:1.35}
+.blog-month .blog-card-body p:last-child{margin-bottom:0}
+.blog-intro .blog-meta + .blog-meta{margin-top:.35rem}
