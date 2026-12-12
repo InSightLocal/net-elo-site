@@ -59,3 +59,7 @@ Source : https://net-elo.fr/sap.html
 - Les tarifs publiés sur le site sont indicatifs et chaque prestation fait l'objet d'un devis personnalisé.
 - Les conditions fiscales sont celles de la réglementation en vigueur et peuvent dépendre de la situation du client.
 - Les avis clients sont consultables sur la fiche Google de Net Elo.
+
+## Blog et conseils d’entretien
+- [Blog Net Élo](https://net-elo.fr/blog/) : articles pratiques et actualités.
+- [Comment nettoyer sa cuisine au quotidien ?](https://net-elo.fr/blog/nettoyer-sa-cuisine.html) : routine pour le plan de travail, les plaques et l’évier.

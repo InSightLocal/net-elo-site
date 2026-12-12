@@ -4,18 +4,38 @@ from __future__ import annotations
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+from posixpath import normpath
 import json
 import re
 import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
-HTMLS = sorted(ROOT.glob("*.html"))
+BLOG_HTMLS = sorted((ROOT / "blog").glob("*.html"))
+HTMLS = sorted(ROOT.glob("*.html")) + BLOG_HTMLS
 KNOWN_INDEXABLE = {
     "index.html", "aide-menagere.html", "vitres.html", "sap.html",
     "a-propos.html", "faq.html", "contact.html", "secteur-intervention.html",
 }
+KNOWN_INDEXABLE.update(p.relative_to(ROOT).as_posix() for p in BLOG_HTMLS)
 failures = []
+
+def public_url(name):
+    if name == "index.html":
+        name = ""
+    elif name.endswith("/index.html"):
+        name = name.removesuffix("index.html")
+    return "https://net-elo.fr/" + name
+
+def resolve_local(name, url):
+    path = urlsplit(url).path
+    if not path:
+        return name
+    parent = Path(name).parent.as_posix()
+    local = normpath(path.lstrip("/") if path.startswith("/") else f"{parent}/{path}")
+    if local == "." or (ROOT / local).is_dir():
+        return (Path(local) / "index.html").as_posix()
+    return local
 
 # Security invariants for this intentionally static GitHub Pages site.
 for path in [*ROOT.rglob("*.php"), ROOT / "composer.json", ROOT / "composer.lock"]:
@@ -72,7 +92,12 @@ for path in HTMLS:
     html = path.read_text(encoding="utf-8")
     page = Page()
     page.feed(html)
-    parsed[path.name] = page
+    parsed[path.relative_to(ROOT).as_posix()] = page
+
+for path in HTMLS:
+    name = path.relative_to(ROOT).as_posix()
+    html = path.read_text(encoding="utf-8")
+    page = parsed[name]
     if re.search(r"javascript\s*:", html, re.I): failures.append(f"{path.name}: URL javascript: interdite")
     if re.search(r"\son[a-z]+\s*=", html, re.I): failures.append(f"{path.name}: gestionnaire événement inline interdit")
     if re.search(r"(?:src|href)=[\\\"\\\']http://", html, re.I): failures.append(f"{path.name}: ressource HTTP non chiffrée")
@@ -86,20 +111,19 @@ for path in HTMLS:
             failures.append(f"{path.name}: image sans dimensions")
         src = attrs.get("src", "").split("?")[0]
         if src and not src.startswith(("http://","https://","data:")):
-            if not (ROOT / src.lstrip("/")).is_file():
+            if not (ROOT / resolve_local(name, src)).is_file():
                 failures.append(f"{path.name}: image inexistante {src}")
     for href in page.hrefs:
         parsed_url = urlsplit(href)
         if parsed_url.scheme or parsed_url.netloc: continue
         if href.startswith(("mailto:","tel:")): continue
-        local_path = parsed_url.path.lstrip("/")
-        target = "index.html" if local_path in ("", ".", "./") else local_path
+        target = resolve_local(name, href)
         if not (ROOT / target).is_file(): failures.append(f"{path.name}: lien absent {href}")
         if parsed_url.fragment and target in parsed:
             if parsed_url.fragment not in parsed[target].ids:
                 failures.append(f"{path.name}: ancre absente {href}")
-    if path.name in KNOWN_INDEXABLE:
-        expected = "https://net-elo.fr/" + ("" if path.name == "index.html" else path.name)
+    if name in KNOWN_INDEXABLE:
+        expected = public_url(name)
         if not any(x.get("rel") == "canonical" and x.get("href") == expected for x in page.links):
             failures.append(f"{path.name}: canonical absent ou erroné")
         if "noindex" in page.robots: failures.append(f"{path.name}: noindex inattendu")
@@ -109,12 +133,11 @@ for path in HTMLS:
 sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
 ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 locations = [node.text for node in sitemap.findall(f".//{ns}loc")]
-expected_locations = {
-    "https://net-elo.fr/" + ("" if name == "index.html" else name)
-    for name in KNOWN_INDEXABLE
-}
+expected_locations = {public_url(name) for name in KNOWN_INDEXABLE}
+if len(locations) != len(set(locations)):
+    failures.append("Sitemap : URL dupliquée")
 if set(locations) != expected_locations:
-    failures.append(f"Sitemap différent des 8 pages principales : {set(locations)^expected_locations}")
+    failures.append(f"Sitemap différent des pages indexables : {set(locations)^expected_locations}")
 for file in ("hero-interieur.webp","hero-interieur-mobile.webp","logo-net-elo.webp",
              "logo-sap-credit.webp","illustration-aide-menagere.webp",
              "illustration-lavage-vitres.webp"):

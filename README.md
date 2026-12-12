@@ -6,7 +6,7 @@ Site vitrine statique de **Net Elo (Élodie Massin E.I.)**, publié via GitHub P
 
 Pages principales : `index.html`, `aide-menagere.html`, `vitres.html`, `sap.html`, `secteur-intervention.html`, `a-propos.html`, `faq.html`, `contact.html`.
 
-Pages de transparence : `mentions-legales.html`, `confidentialite.html`, `cookies.html`, `404.html`. Sitemap de **8 pages principales** ; la page 404 est exclue de l'index.
+Pages de transparence : `mentions-legales.html`, `confidentialite.html`, `cookies.html`, `404.html`. Sitemap des pages principales et du blog ; la page 404 est exclue de l'index.
 
 ## Interface, contact et confidentialité
 
@@ -37,3 +37,13 @@ Les anciens générateurs SEO et d’assets ont été supprimés. Le dépôt ne 
 - Les conditions particulières de devis, le statut SAP, la validité de la couverture géographique et les informations fiscales doivent correspondre à la pratique réelle.
 - Le médiateur mentionné est la Société de la Médiation Professionnelle – Alteritae (coordonnées reprises du choix antérieurement communiqué et vérifiées sur son site officiel).
 - Adresse physique complète de domiciliation non publiée ici afin de ne pas divulguer une adresse privée sans décision expresse ; contrôler les obligations des mentions légales.
+
+
+## Blog Net Élo
+
+Le blog utilise les pages statiques dans `blog/`, publiées sur le domaine existant à l’adresse `/blog/`. Il reprend la navigation, le logo, les préférences de cookies et les styles de Net Élo. Aucun CMS ou service supplémentaire n’est requis.
+
+1. Partir d’un article de `blog/` et choisir un nouveau nom de fichier descriptif. Adapter le titre, la description, l’URL canonique, les métadonnées sociales, les dates et le JSON-LD.
+2. Ajouter la carte dans `blog/index.html` et mettre à jour le sitemap (y compris la date de modification de l’accueil du blog) et, si utile, `llms.txt`. Modifier `dateModified` et `lastmod` uniquement pour des changements significatifs.
+3. Vérifier les liens et sources, les textes alternatifs des illustrations, le menu mobile et le lien de devis. Lancer `python3 scripts/site_check.py` et `node --check site.js` avant mise en ligne.
+4. Après le déploiement GitHub Pages, contrôler les URLs canoniques sur net-elo.fr. Ne pas confondre soumission et indexation. Pour revenir en arrière, annuler le commit de publication sans réécrire l’historique.
