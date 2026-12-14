@@ -82,6 +82,12 @@
   // Le formulaire prépare le message dans la messagerie ou le presse-papiers,
   // sans envoyer les champs à un service tiers du site.
   const form = document.getElementById('devis-form');
+  const prestation = document.getElementById('devis-prestation');
+  if (prestation && !prestation.value) {
+    const source = new URLSearchParams(location.search).get('prestation');
+    if (source === 'menage') prestation.value = 'Ménage à préciser';
+    if (source === 'vitres') prestation.value = 'Lavage de vitres';
+  }
   const status = document.getElementById('devis-status');
   const preview = document.getElementById('devis-preview');
   const previewText = document.getElementById('devis-preview-text');
