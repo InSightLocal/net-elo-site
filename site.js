@@ -111,15 +111,64 @@
       + '\n\nCordialement,\n' + val('nom');
     return { subject, body };
   };
+  // Conserver la validation HTML si le JavaScript est désactivé.
+  const fields = form ? Array.from(form.querySelectorAll('input, select, textarea'))
+    .filter(field => field.willValidate) : [];
+  if (form) form.noValidate = true;
+  const clearError = field => {
+    const id = field.id + '-error';
+    document.getElementById(id)?.remove();
+    field.removeAttribute('aria-invalid');
+    const ids = (field.getAttribute('aria-describedby') || '').split(/\s+/)
+      .filter(token => token && token !== id);
+    if (ids.length) field.setAttribute('aria-describedby', ids.join(' '));
+    else field.removeAttribute('aria-describedby');
+  };
+  const errorFor = field => {
+    const validity = field.validity;
+    if (validity.valueMissing) return field.tagName === 'SELECT'
+      ? 'Choisissez une prestation.' : 'Ce champ est obligatoire.';
+    if (validity.typeMismatch && field.type === 'email')
+      return 'Saisissez une adresse e-mail valide, par exemple nom@exemple.fr.';
+    if (validity.tooShort) return 'Ajoutez quelques précisions (au moins 10 caractères).';
+    return validity.valid ? '' : 'Vérifiez la valeur saisie dans ce champ.';
+  };
+  const checkFields = () => {
+    let first = null;
+    fields.forEach(field => {
+      clearError(field);
+      const message = errorFor(field);
+      if (!message) return;
+      const error = document.createElement('p');
+      error.className = 'quote-error';
+      error.id = field.id + '-error';
+      error.textContent = message;
+      field.after(error);
+      field.setAttribute('aria-invalid', 'true');
+      const current = field.getAttribute('aria-describedby');
+      field.setAttribute('aria-describedby', current ? current + ' ' + error.id : error.id);
+      if (!first) first = field;
+    });
+    if (!first) return true;
+    if (status) status.textContent = 'Vérifiez les champs signalés pour préparer votre demande.';
+    first.focus({preventScroll:true});
+    first.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
+    return false;
+  };
+  fields.forEach(field => {
+    const onEdit = () => { if (!errorFor(field)) clearError(field); };
+    field.addEventListener('input', onEdit);
+    field.addEventListener('change', onEdit);
+  });
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    if (!checkFields()) return;
     const { subject, body } = buildMessage();
     if (status) status.textContent = 'Votre messagerie va s’ouvrir. Vérifiez puis validez l’envoi : rien ne part automatiquement.';
     window.location.href = 'mailto:net.elo@icloud.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
   document.getElementById('devis-copy')?.addEventListener('click', async () => {
-    if (!form?.reportValidity()) return;
+    if (!form || !checkFields()) return;
     const { subject, body } = buildMessage();
     const full = 'Destinataire : net.elo@icloud.com\nObjet : ' + subject + '\n\n' + body;
     if (preview && previewText) { preview.hidden = false; previewText.value = full; }
