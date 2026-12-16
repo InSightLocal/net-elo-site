@@ -30,6 +30,7 @@
   const cfg = window.NET_ELO_CONFIG || {};
   const banner = document.getElementById('cookie-banner');
   let analyticsLoaded = false;
+  let cookieTrigger = null;
   const readConsent = () => { try { return localStorage.getItem(STORAGE_KEY); } catch { return null; } };
   const saveConsent = (value) => { try { localStorage.setItem(STORAGE_KEY, value); } catch { /* navigateur privé */ } };
   const showBanner = () => {
@@ -59,17 +60,21 @@
   };
   const choice = (value) => {
     const wasLoaded = analyticsLoaded;
+    const keyboardChoice = document.activeElement?.matches(':focus-visible');
     saveConsent(value); hideBanner();
     const status = document.getElementById('cookie-choice-status');
     if (status) status.textContent = value === 'accepted' ? 'Mesure d’audience acceptée.' : 'Mesure d’audience refusée.';
     if (value === 'accepted') loadAnalytics();
     // Si un script d'audience a déjà été chargé, recharge la page pour appliquer le refus.
     if (value === 'refused' && wasLoaded) window.location.reload();
+    else if (keyboardChoice) (cookieTrigger || document.getElementById('contenu'))?.focus();
+    cookieTrigger = null;
   };
   document.getElementById('cookie-accept')?.addEventListener('click', () => choice('accepted'));
   document.getElementById('cookie-refuse')?.addEventListener('click', () => choice('refused'));
   document.querySelectorAll('[data-cookie-settings]').forEach(button => {
     button.addEventListener('click', () => {
+      cookieTrigger = button;
       showBanner();
       document.getElementById('cookie-refuse')?.focus();
     });

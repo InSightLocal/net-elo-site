@@ -209,3 +209,8 @@ html:focus-within{scroll-behavior:auto}
 
 /* Un lien de plan reste identifiable dans les listes et en pied de page. */
 footer a[href$="plan-du-site.html"],.sitemap-list a{text-decoration:underline;text-underline-offset:.15em}
+
+/* Un panneau flottant ne doit pas recouvrir le lien ou le champ sélectionné. */
+body:has(:focus-visible) .site-header{position:relative}
+body:has(:focus-visible) .cookie-banner,
+body:has(:focus-visible) .mobile-contact{position:relative}
