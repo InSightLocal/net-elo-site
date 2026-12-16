@@ -230,4 +230,6 @@ body :is(a,button,input,select,textarea,summary):focus-visible{
 }
 
 /* Un lien noyé dans un paragraphe reste identifiable sans sa couleur. */
-main p a:not(.btn){text-decoration:underline;text-underline-offset:.15em}
+main a:not(.btn),footer a:not(.btn){text-decoration:underline;text-underline-offset:.15em}
+
+.quote-field input,.quote-field select,.quote-field textarea,.quote-preview textarea{border-color:#786966}
