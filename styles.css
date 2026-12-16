@@ -206,3 +206,6 @@ footer .footer-grid p a{display:inline-flex;align-items:center;min-height:44px;p
 .skip-to-main{position:fixed;top:.75rem;left:.75rem;z-index:1000;padding:.6rem 1rem;background:#fff;color:var(--wine);font-weight:800;text-decoration:underline;border:2px solid currentColor}
 .skip-to-main:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap;border:0}
 html:focus-within{scroll-behavior:auto}
+
+/* Un lien de plan reste identifiable dans les listes et en pied de page. */
+footer a[href$="plan-du-site.html"],.sitemap-list a{text-decoration:underline;text-underline-offset:.15em}

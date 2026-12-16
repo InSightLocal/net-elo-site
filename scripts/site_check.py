@@ -15,7 +15,7 @@ BLOG_HTMLS = sorted((ROOT / "blog").glob("*.html"))
 HTMLS = sorted(ROOT.glob("*.html")) + BLOG_HTMLS
 KNOWN_INDEXABLE = {
     "index.html", "aide-menagere.html", "vitres.html", "sap.html",
-    "a-propos.html", "faq.html", "contact.html", "secteur-intervention.html",
+    "a-propos.html", "faq.html", "contact.html", "secteur-intervention.html", "plan-du-site.html",
 }
 KNOWN_INDEXABLE.update(p.relative_to(ROOT).as_posix() for p in BLOG_HTMLS)
 failures = []
