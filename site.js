@@ -18,6 +18,9 @@
     }
   });
   nav?.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('focusin', (e) => {
+    if (menuButton && nav && !menuButton.contains(e.target) && !nav.contains(e.target)) closeMenu();
+  });
   document.addEventListener('click', (e) => {
     if (menuButton && nav && !menuButton.contains(e.target) && !nav.contains(e.target)) closeMenu();
   });
