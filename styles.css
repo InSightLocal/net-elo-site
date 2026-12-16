@@ -228,3 +228,6 @@ body :is(a,button,input,select,textarea,summary):focus-visible{
 @media (forced-colors:active){
   body :is(a,button,input,select,textarea,summary):focus-visible{outline-color:Highlight;box-shadow:none}
 }
+
+/* Un lien noyé dans un paragraphe reste identifiable sans sa couleur. */
+main p a:not(.btn){text-decoration:underline;text-underline-offset:.15em}
