@@ -14,7 +14,7 @@ Pages de transparence : `mentions-legales.html`, `confidentialite.html`, `cookie
 - Formulaire de devis sur `contact.html` : prépare un **courriel à envoyer volontairement** ou copie le texte. Il n'envoie pas automatiquement une demande à un serveur.
 - Google Analytics 4 est chargé **uniquement après consentement** (script `site.js` / identifiant `site-config.js`). Les préférences sont accessibles via `cookies.html`. Ne pas installer de nouveaux traceurs sans revoir les informations RGPD.
 - Bandeau mobile appel/devis conservé.
-- Tarifs indiqués à titre commercial selon devis : 25 €/h à Clermont et alentours proches ; 30 €/h hors secteur proche lorsque l’intervention est réalisable ; majoration de 5 €/h les jours fériés ; lavage de vitres minimum 50 € sur devis. Crédit d’impôt SAP 50 % **sous conditions** ; ne pas promettre l'avance immédiate comme systématique.
+- Tarifs indiqués à titre commercial selon devis : 25 €/h en régulier jusqu’au 31 décembre 2026, puis 26 €/h dès le 1er janvier 2027 ; 28 €/h en ponctuel à Clermont et alentours proches ; 30 €/h hors secteur proche lorsque l’intervention est réalisable ; majoration de 5 €/h les jours fériés ; lavage de vitres minimum 50 € sur devis. Crédit d’impôt SAP 50 % **sous conditions** ; ne pas promettre l'avance immédiate comme systématique.
 
 ## Performances
 
@@ -47,3 +47,7 @@ Le blog utilise les pages statiques dans `blog/`, publiées sur le domaine exist
 2. Ajouter la carte dans `blog/index.html` et mettre à jour le sitemap (y compris la date de modification de l’accueil du blog) et, si utile, `llms.txt`. Modifier `dateModified` et `lastmod` uniquement pour des changements significatifs.
 3. Vérifier les liens et sources, les textes alternatifs des illustrations, le menu mobile et le lien de devis. Lancer `python3 scripts/site_check.py` et `node --check site.js` avant mise en ligne.
 4. Après le déploiement GitHub Pages, contrôler les URLs canoniques sur net-elo.fr. Ne pas confondre soumission et indexation. Pour revenir en arrière, annuler le commit de publication sans réécrire l’historique.
+
+## Données structurées
+
+Le JSON-LD est intégré directement dans les pages pertinentes : identité de l’entreprise et du site sur l’accueil, services sur leurs pages respectives, Élodie sur la page À propos, FAQ sur les pages qui affichent leurs réponses. Les identifiants `@id` relient les entités. Le fichier JSON-LD global redondant a été retiré ; le contrôle qualité compare les offres et les identités publiées dans les pages. Ajouter uniquement des URL de profils individuels authentiques à `sameAs` ; ne pas utiliser de pages de résultats génériques ou de liens non confirmés. Lors d’une évolution tarifaire, mettre à jour le contenu visible, les offres JSON-LD, `llms.txt` et les assertions tarifaires du contrôle qualité.

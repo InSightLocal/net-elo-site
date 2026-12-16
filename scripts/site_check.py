@@ -142,17 +142,11 @@ for file in ("hero-interieur.webp","hero-interieur-mobile.webp","logo-net-elo.we
              "logo-sap-credit.webp","illustration-aide-menagere.webp",
              "illustration-lavage-vitres.webp"):
     if not (ROOT / file).is_file(): failures.append(f"Image optimisée manquante : {file}")
-try:
-    data = json.loads((ROOT / "net-elo-structured-data.jsonld").read_text(encoding="utf-8"))
-    if not data.get("@graph"): failures.append("Données structurées globales vides")
-except Exception as exc:
-    failures.append(f"Données structurées globales invalides : {exc}")
-
 # Guard against reintroduction of retired prices and obsolete generators.
 business_sources = [
     ROOT / "index.html", ROOT / "aide-menagere.html", ROOT / "vitres.html",
     ROOT / "faq.html", ROOT / "contact.html", ROOT / "secteur-intervention.html",
-    ROOT / "llms.txt", ROOT / "net-elo-structured-data.jsonld",
+    ROOT / "llms.txt",
 ]
 joined = "\n".join(p.read_text(encoding="utf-8") for p in business_sources if p.exists())
 # The current local occasional cleaning rate is 28 EUR/hour.
@@ -161,7 +155,7 @@ def offer_amount(offer):
     spec = offer.get("priceSpecification", {})
     return str(spec.get("price", spec.get("minPrice", offer.get("price", ""))))
 
-for filename, expected in (("aide-menagere.html", {"25", "28", "30"}), ("vitres.html", {"50"})):
+for filename, expected in (("aide-menagere.html", {"25", "26", "28", "30"}), ("vitres.html", {"50"})):
     services = [j for j in parsed[filename].jsonld if j.get("@type") == "Service"]
     offers = services[0].get("offers", []) if services else []
     if isinstance(offers, dict): offers = [offers]
@@ -175,14 +169,34 @@ for filename, expected in (("aide-menagere.html", {"25", "28", "30"}), ("vitres.
             failures.append(f"{filename}: forfait minimum 50 EUR manquant")
 home = next((j for j in parsed["index.html"].jsonld if j.get("@type") == "LocalBusiness"), {})
 catalog = home.get("hasOfferCatalog", {}).get("itemListElement", [])
-if {offer_amount(o) for o in catalog} != {"25", "28", "30", "50"}:
+if {offer_amount(o) for o in catalog} != {"25", "26", "28", "30", "50"}:
     failures.append("Accueil : catalogue tarifaire incohérent")
-try:
-    global_business = next(j for j in data["@graph"] if j.get("@id") == home.get("@id"))
-    if global_business.get("hasOfferCatalog") != home.get("hasOfferCatalog"):
-        failures.append("JSON-LD global : catalogue différent de l’accueil")
-except (KeyError, StopIteration, NameError, TypeError):
-    failures.append("JSON-LD global : entreprise absente")
+# The inline schemas are the published source of truth. Compare the
+# same entities and prices across the pages that describe them.
+service = next((j for j in parsed["aide-menagere.html"].jsonld if j.get("@type") == "Service"), {})
+windows = next((j for j in parsed["vitres.html"].jsonld if j.get("@type") == "Service"), {})
+service_offers = service.get("offers", [])
+windows_offers = windows.get("offers", {})
+if isinstance(windows_offers, dict): windows_offers = [windows_offers]
+def price_signature(o):
+    return (offer_amount(o), o.get("priceSpecification", {}).get("unitCode"),
+            o.get("validFrom"), o.get("validThrough"))
+if {price_signature(o) for o in catalog} != {price_signature(o) for o in service_offers + windows_offers}:
+    failures.append("JSON-LD : catalogue accueil différent des pages de prestations")
+for offers in (catalog, service_offers):
+    if not any(offer_amount(o) == "25" and o.get("validThrough") == "2026-12-31T23:59:59+01:00" for o in offers):
+        failures.append("JSON-LD : échéance du tarif régulier 2026 manquante")
+    if not any(offer_amount(o) == "26" and o.get("validFrom") == "2027-01-01T00:00:00+01:00" for o in offers):
+        failures.append("JSON-LD : entrée en vigueur du tarif régulier 2027 manquante")
+for j in (service, windows):
+    if j.get("provider", {}).get("@id") != home.get("@id"):
+        failures.append("JSON-LD : prestataire différent de l’entreprise d’accueil")
+people = [node for j in parsed["index.html"].jsonld for node in j.get("@graph", []) if node.get("@type") == "Person"]
+about_person = next((j for j in parsed["a-propos.html"].jsonld if j.get("@type") == "Person"), {})
+if len(people) != 1 or any(people[0].get(k) != about_person.get(k) for k in ("@id", "name", "jobTitle", "worksFor", "url")):
+    failures.append("JSON-LD : identité Élodie incohérente entre accueil et à propos")
+if not people or home.get("founder", {}).get("@id") != people[0].get("@id"):
+    failures.append("JSON-LD : lien fondatrice absent")
 
 if re.search(r"(?:lavage de vitres|vitres)[^\n]{0,100}(?:à partir de|dès)\s*30\s*€", joined, re.I): failures.append("Ancien tarif vitres 30 € détecté")
 for retired in (
