@@ -214,3 +214,17 @@ footer a[href$="plan-du-site.html"],.sitemap-list a{text-decoration:underline;te
 body:has(:focus-visible) .site-header{position:relative}
 body:has(:focus-visible) .cookie-banner,
 body:has(:focus-visible) .mobile-contact{position:relative}
+
+/* Réorganisation sous texte agrandi et signalement accessible des erreurs. */
+main,footer{overflow-wrap:anywhere}
+.site-header .nav .site-navigation{flex-wrap:wrap}
+.site-header .nav .site-navigation a{white-space:normal}
+.site-header .nav>.btn{white-space:normal;text-align:center}
+.quote-error{color:#701116;font-weight:700;margin:.35rem 0 0}
+.quote-field [aria-invalid="true"]{border:2px solid #701116}
+body :is(a,button,input,select,textarea,summary):focus-visible{
+  outline:3px solid #701116;outline-offset:3px;box-shadow:0 0 0 3px #fff
+}
+@media (forced-colors:active){
+  body :is(a,button,input,select,textarea,summary):focus-visible{outline-color:Highlight;box-shadow:none}
+}
