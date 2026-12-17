@@ -42,13 +42,29 @@ for path in [*ROOT.rglob("*.php"), ROOT / "composer.json", ROOT / "composer.lock
     if path.exists(): failures.append(f"Fichier serveur inattendu : {path.relative_to(ROOT)}")
 if (ROOT / "vendor").exists(): failures.append("Dossier vendor inattendu sur un site statique")
 
+# This repository publishes its contents directly: refuse accidental backend and
+# private credential files, even if they are not linked by any page.
+private_names = {".env", ".npmrc", ".pypirc", "id_rsa", "id_ed25519"}
+retired_dirs = {"gestion", "supabase", "cloudflare", ".wrangler", ".supabase", "node_modules"}
+for path in ROOT.rglob("*"):
+    rel = path.relative_to(ROOT)
+    if ".git" in rel.parts: continue
+    if set(rel.parts) & retired_dirs or (
+        path.is_file() and (path.name in private_names
+        or (path.name.startswith(".env.") and path.name != ".env.example")
+        or path.suffix.lower() in {".pem", ".key", ".p12", ".pfx", ".php"}
+        or path.name.startswith("wrangler."))
+    ):
+        failures.append(f"Fichier/dossier incompatible avec le site public : {rel}")
+
 dangerous_js = {
     r"\beval\s*\(": "eval()",
     r"\bnew\s+Function\s*\(": "new Function()",
     r"document\.write\s*\(": "document.write()",
     r"\.innerHTML\s*=": "affectation innerHTML",
 }
-for js_path in ROOT.glob("*.js"):
+for js_path in ROOT.rglob("*.js"):
+    if ".git" in js_path.relative_to(ROOT).parts: continue
     source = js_path.read_text(encoding="utf-8")
     for pattern, label in dangerous_js.items():
         if re.search(pattern, source, re.I):
@@ -63,6 +79,11 @@ class Page(HTMLParser):
         self.ids = set()
         self.hrefs = []
         self.links = []
+        self.scripts = []
+        self.forms = []
+        self.csp = []
+        self.resources = []
+        self.referrer = []
         self.robots = ""
         self.jsonld = []
         self._script = False
@@ -74,7 +95,20 @@ class Page(HTMLParser):
         if d.get("id"): self.ids.add(d["id"])
         if tag == "img": self.images.append(d)
         if tag == "a" and d.get("href"): self.hrefs.append(d["href"])
-        if tag == "link": self.links.append(d)
+        if tag == "link":
+            self.links.append(d)
+            if set(d.get("rel", "").split()) & {"stylesheet", "icon", "apple-touch-icon", "manifest", "preload"}:
+                self.resources.append(d.get("href", ""))
+        if tag == "script" and "src" in d:
+            self.scripts.append(d)
+            self.resources.append(d["src"])
+        if tag == "form": self.forms.append(d)
+        if tag == "meta" and d.get("http-equiv", "").lower() == "content-security-policy":
+            self.csp.append(d.get("content", ""))
+        if tag == "meta" and d.get("name", "").lower() == "referrer":
+            self.referrer.append(d.get("content", ""))
+        if tag in {"img", "source"} and "srcset" in d:
+            self.resources.extend(item.strip().split()[0] for item in d["srcset"].split(",") if item.strip())
         if tag == "meta" and d.get("name") == "robots": self.robots = d.get("content", "")
         if tag == "script" and d.get("type") == "application/ld+json":
             self._script = True
@@ -101,6 +135,21 @@ for path in HTMLS:
     if re.search(r"javascript\s*:", html, re.I): failures.append(f"{path.name}: URL javascript: interdite")
     if re.search(r"\son[a-z]+\s*=", html, re.I): failures.append(f"{path.name}: gestionnaire événement inline interdit")
     if re.search(r"(?:src|href)=[\\\"\\\']http://", html, re.I): failures.append(f"{path.name}: ressource HTTP non chiffrée")
+    expected_csp = "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self'; frame-src 'none'; form-action mailto:; manifest-src 'self'"
+    if page.csp != [expected_csp]:
+        failures.append(f"{name}: CSP manquante ou différente")
+    if page.referrer != ["strict-origin-when-cross-origin"]:
+        failures.append(f"{name}: politique de référent manquante")
+    if [urlsplit(d.get("src", "")).path for d in page.scripts] != ["/site-config.js", "/site.js"] or any("defer" not in d for d in page.scripts):
+        failures.append(f"{name}: scripts externes inattendus, doublons ou chargement non différé")
+    for resource in page.resources:
+        if not resource or urlsplit(resource).scheme or urlsplit(resource).netloc or not (ROOT / resolve_local(name, resource)).is_file():
+            failures.append(f"{name}: ressource locale manquante ou distante {resource}")
+    for form in page.forms:
+        if name != "contact.html" or form.get("action") != "mailto:net.elo@icloud.com" or form.get("method", "").lower() != "post":
+            failures.append(f"{name}: formulaire non autorisé")
+    if name == "contact.html" and len(page.forms) != 1:
+        failures.append("contact.html : formulaire de devis absent ou dupliqué")
     if page.h1 != 1: failures.append(f"{path.name}: {page.h1} H1")
     if page.main != 1: failures.append(f"{path.name}: {page.main} main")
     if path.name != "404.html" and ("menu-toggle" not in page.ids or "site-navigation" not in page.ids):

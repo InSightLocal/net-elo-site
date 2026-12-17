@@ -3,16 +3,6 @@ name: Net Elo — qualité et sécurité du site
 on:
   push:
     branches: [main]
-    paths:
-      - '*.html'
-      - '*.css'
-      - '*.js'
-      - '*.xml'
-      - '*.json'
-      - '*.jsonld'
-      - '*.webmanifest'
-      - '.github/workflows/quality.yml'
-      - 'scripts/site_check.py'
   pull_request:
     branches: [main]
 
@@ -33,6 +23,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Check JavaScript syntax
-        run: node --check site.js
+        run: |
+          node --check site.js
+          node --check site-config.js
       - name: Check links, SEO metadata and security invariants
         run: python3 scripts/site_check.py

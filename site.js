@@ -31,6 +31,24 @@
 
   const STORAGE_KEY = 'netelo_cookie_consent';
   const cfg = window.NET_ELO_CONFIG || {};
+  const measurementId = /^G-[A-Z0-9]+$/.test(cfg.gaMeasurementId || '') ? cfg.gaMeasurementId : null;
+  const disableKey = measurementId ? 'ga-disable-' + measurementId : null;
+  const stopAnalytics = () => {
+    if (!disableKey) return;
+    window[disableKey] = true;
+    // Supprimer seulement les cookies GA de ce site (hôte et domaine racine).
+    try {
+      const analyticsCookies = new Set(['_ga', '_ga_' + measurementId.slice(2)]);
+      document.cookie.split(';').forEach(part => {
+        const name = part.split('=')[0].trim();
+        if (!analyticsCookies.has(name)) return;
+        document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+        if (location.hostname === 'net-elo.fr' || location.hostname === 'www.net-elo.fr') {
+          document.cookie = name + '=; Max-Age=0; Path=/; Domain=net-elo.fr; SameSite=Lax; Secure';
+        }
+      });
+    } catch { /* le navigateur peut bloquer les cookies */ }
+  };
   const banner = document.getElementById('cookie-banner');
   let analyticsLoaded = false;
   let cookieTrigger = null;
@@ -46,16 +64,17 @@
     document.body.classList.remove('cookie-open');
   };
   const loadAnalytics = () => {
-    if (analyticsLoaded || !cfg.gaMeasurementId) return;
+    if (analyticsLoaded || !measurementId) return;
+    window[disableKey] = false;
     analyticsLoaded = true;
     const script = document.createElement('script');
     script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.gaMeasurementId);
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
     document.head.appendChild(script);
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', cfg.gaMeasurementId, {
+    window.gtag('config', measurementId, {
       anonymize_ip: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
@@ -68,6 +87,7 @@
     const status = document.getElementById('cookie-choice-status');
     if (status) status.textContent = value === 'accepted' ? 'Mesure d’audience acceptée.' : 'Mesure d’audience refusée.';
     if (value === 'accepted') loadAnalytics();
+    else stopAnalytics();
     // Si un script d'audience a déjà été chargé, recharge la page pour appliquer le refus.
     if (value === 'refused' && wasLoaded) window.location.reload();
     else if (keyboardChoice) (cookieTrigger || document.getElementById('contenu'))?.focus();
@@ -84,8 +104,16 @@
   });
   const saved = readConsent();
   if (saved === 'accepted') { hideBanner(); loadAnalytics(); }
-  else if (saved === 'refused') hideBanner();
-  else showBanner();
+  else { stopAnalytics(); if (saved === 'refused') hideBanner(); else showBanner(); }
+  // Respecter également un refus effectué dans un autre onglet ouvert.
+  window.addEventListener('storage', event => {
+    if (event.key === STORAGE_KEY && event.newValue !== 'accepted') {
+      stopAnalytics();
+      if (analyticsLoaded) window.location.reload();
+      else if (event.newValue === 'refused') hideBanner();
+      else showBanner();
+    }
+  });
 
   // Le formulaire prépare le message dans la messagerie ou le presse-papiers,
   // sans envoyer les champs à un service tiers du site.

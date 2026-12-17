@@ -51,3 +51,11 @@ Le blog utilise les pages statiques dans `blog/`, publiées sur le domaine exist
 ## Données structurées
 
 Le JSON-LD est intégré directement dans les pages pertinentes : identité de l’entreprise et du site sur l’accueil, services sur leurs pages respectives, Élodie sur la page À propos, FAQ sur les pages qui affichent leurs réponses. Les identifiants `@id` relient les entités. Le fichier JSON-LD global redondant a été retiré ; le contrôle qualité compare les offres et les identités publiées dans les pages. Ajouter uniquement des URL de profils individuels authentiques à `sameAs` ; ne pas utiliser de pages de résultats génériques ou de liens non confirmés. Lors d’une évolution tarifaire, mettre à jour le contenu visible, les offres JSON-LD, `llms.txt` et les assertions tarifaires du contrôle qualité.
+
+
+## Sécurité du site statique
+
+- Le site public fonctionne sans backend, base de données ni proxy externe : aucun identifiant privé ne doit être ajouté au dépôt. Le fichier public IndexNow et l'identifiant de mesure GA4 ne sont pas des mots de passe et sont nécessaires à leurs intégrations respectives.
+- Chaque page applique une politique CSP par balise meta, limitée aux ressources locales et aux endpoints nécessaires à la mesure d’audience consentie. Le formulaire ne transmet qu’à la messagerie choisie par le visiteur. Le retrait du consentement bloque immédiatement GA4 et supprime ses cookies de première partie identifiés lorsque le navigateur le permet.
+- GitHub Pages : conserver le domaine personnalisé `net-elo.fr` et activer l’option Enforce HTTPS. Une CSP dans une balise meta ne permet pas de définir les en-têtes HTTP HSTS, X-Frame-Options ni la directive frame-ancestors ; ne pas simuler ces protections avec des fichiers de configuration destinés à un autre hébergeur.
+- Le contrôle qualité s’exécute sur tous les pushs de main et les pull requests. Ne jamais déposer de dossiers de gestion, sauvegardes client, secrets, exports privés ou fichiers d’environnement dans ce dépôt public. Les secrets éventuellement publiés dans un ancien commit doivent être révoqués ; la suppression du fichier courant ne purge pas l’historique.

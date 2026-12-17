@@ -5,8 +5,8 @@ on:
     branches: [main]
     paths:
       - '*.html'
+      - 'blog/**/*.html'
       - 'sitemap.xml'
-      - 'llms.txt'
       - '.github/workflows/indexnow.yml'
 
 permissions:
@@ -25,25 +25,39 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
       - name: Notify IndexNow of changed public URLs
         env:
+          BEFORE: ${{ github.event.before }}
           KEY: 3f7b9d8c2e6a4f10b5c1d9e7a3f6b2c8
         run: |
           set -euo pipefail
           python - <<'PY' > /tmp/payload.json
-          import json, subprocess, os
-          out = subprocess.check_output(['git', 'diff', '--name-only', 'HEAD^', 'HEAD'], text=True).splitlines()
-          urls = []
-          for f in out:
-              if f == 'index.html':
-                  urls.append('https://net-elo.fr/')
-              elif f.endswith('.html') and f not in ('404.html', 'cookies.html', 'confidentialite.html'):
-                  urls.append('https://net-elo.fr/' + f)
-          if 'sitemap.xml' in out:
-              urls.append('https://net-elo.fr/sitemap.xml')
-          urls = list(dict.fromkeys(urls))
+          import json, subprocess, os, xml.etree.ElementTree as ET
+          prefix = 'https://net-elo.fr/'
+          ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          def locations(xml):
+              return {n.text for n in ET.fromstring(xml).findall('.//s:loc', ns)
+                      if n.text and n.text.startswith(prefix)}
+          current = locations(open('sitemap.xml', encoding='utf-8').read())
+          previous = set()
+          before = os.environ.get('BEFORE', '')
+          try:
+              if not before or before == '0' * 40:
+                  raise ValueError('initial push')
+              previous = locations(subprocess.check_output(
+                  ['git', 'show', before + ':sitemap.xml'], text=True, stderr=subprocess.DEVNULL))
+              changed = subprocess.check_output(
+                  ['git', 'diff', '--name-only', before, 'HEAD'], text=True).splitlines()
+              candidates = {prefix + ('' if f == 'index.html' else
+                              f.removesuffix('index.html') if f.endswith('/index.html') else f)
+                            for f in changed if f.endswith('.html')}
+              if 'sitemap.xml' in changed:
+                  candidates.update(current ^ previous)
+              urls = sorted(candidates & (current | previous))
+          except (ValueError, subprocess.CalledProcessError, ET.ParseError):
+              urls = sorted(current)
           print(json.dumps({
               'host': 'net-elo.fr',
               'key': os.environ['KEY'],
