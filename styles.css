@@ -240,3 +240,8 @@ footer .social-links a{display:inline-flex;align-items:center;justify-content:ce
 footer .social-links a:hover{background:#fbe6e6;text-decoration:none}
 footer .social-links a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 footer .social-links svg{display:block;width:23px;height:23px}
+
+/* Accessible profile shortcuts, separate from the main menu. */
+.site-header .header-social-links{justify-content:flex-end;gap:6px;margin-top:0;padding-bottom:5px}
+.site-header .header-social-links a{border-color:#d6c6c2}
+.site-header .header-social-links a:focus-visible{outline-color:var(--wine)}
