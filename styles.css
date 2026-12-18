@@ -233,3 +233,10 @@ body :is(a,button,input,select,textarea,summary):focus-visible{
 main a:not(.btn),footer a:not(.btn){text-decoration:underline;text-underline-offset:.15em}
 
 .quote-field input,.quote-field select,.quote-field textarea,.quote-preview textarea{border-color:#786966}
+
+/* Liens publics, sans intégration tierce ni traceur. */
+footer .social-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+footer .social-links a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;min-width:44px;flex-shrink:0;border:1px solid #fff;border-radius:50%;background:#fff;text-decoration:none}
+footer .social-links a:hover{background:#fbe6e6;text-decoration:none}
+footer .social-links a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+footer .social-links svg{display:block;width:23px;height:23px}
