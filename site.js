@@ -115,9 +115,9 @@
     }
   });
 
-  // Le formulaire prépare le message dans la messagerie ou le presse-papiers,
-  // sans envoyer les champs à un service tiers du site.
+  // Préparation locale. Seul un choix explicite ouvre la messagerie.
   const form = document.getElementById('devis-form');
+  if (!form) return;
   const prestation = document.getElementById('devis-prestation');
   if (prestation && !prestation.value) {
     const source = new URLSearchParams(location.search).get('prestation');
@@ -127,6 +127,9 @@
   const status = document.getElementById('devis-status');
   const preview = document.getElementById('devis-preview');
   const previewText = document.getElementById('devis-preview-text');
+  const gmail = document.getElementById('devis-gmail');
+  const mailto = document.getElementById('devis-mailto');
+  const recipient = form.action.slice('mailto:'.length);
   const buildMessage = () => {
     const data = new FormData(form);
     const val = name => String(data.get(name) || '').trim();
@@ -136,16 +139,17 @@
       ['Prestation', val('prestation')], ['Fréquence ou volume', val('frequence')],
       ['Détails', val('message')]
     ];
-    const subject = 'Demande de devis Net Elo — ' + val('prestation');
+    const subject = 'Demande de devis Net Élo — ' + val('prestation');
     const body = 'Bonjour Élodie,\n\nJe vous contacte pour une demande de devis.\n\n'
       + rows.map(([k,v]) => k + ' : ' + (v || 'Non précisé')).join('\n')
       + '\n\nCordialement,\n' + val('nom');
-    return { subject, body };
+    const full = 'Destinataire : ' + recipient + '\nObjet : ' + subject + '\n\n' + body;
+    return { subject, body, full };
   };
   // Conserver la validation HTML si le JavaScript est désactivé.
-  const fields = form ? Array.from(form.querySelectorAll('input, select, textarea'))
-    .filter(field => field.willValidate) : [];
-  if (form) form.noValidate = true;
+  const fields = Array.from(form.querySelectorAll('input, select, textarea'))
+    .filter(field => field.willValidate);
+  form.noValidate = true;
   const clearError = field => {
     const id = field.id + '-error';
     document.getElementById(id)?.remove();
@@ -187,30 +191,62 @@
     return false;
   };
   fields.forEach(field => {
-    const onEdit = () => { if (!errorFor(field)) clearError(field); };
+    const onEdit = () => {
+      if (!errorFor(field)) clearError(field);
+      preview.hidden = true;
+      previewText.value = '';
+      status.textContent = '';
+    };
     field.addEventListener('input', onEdit);
     field.addEventListener('change', onEdit);
   });
-  form?.addEventListener('submit', (e) => {
+  const prepare = () => {
+    if (!checkFields()) return null;
+    const message = buildMessage();
+    previewText.value = message.full;
+    preview.hidden = false;
+    return message;
+  };
+  const openMailApp = message => {
+    status.textContent = 'Si le message est vide, utilisez « Copier ma demande ».';
+    window.location.href = form.action + '?subject=' + encodeURIComponent(message.subject)
+      + '&body=' + encodeURIComponent(message.body.replace(/\n/g, '\r\n'));
+  };
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!checkFields()) return;
-    const { subject, body } = buildMessage();
-    if (status) status.textContent = 'Votre messagerie va s’ouvrir. Vérifiez puis validez l’envoi : rien ne part automatiquement.';
-    window.location.href = 'mailto:net.elo@icloud.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    const message = prepare();
+    if (!message) return;
+    // L’ancienne page peut encore être en cache sans les deux boutons.
+    if (!gmail || !mailto) return openMailApp(message);
+    status.textContent = 'Choisissez votre messagerie, puis vérifiez le message avant de l’envoyer.';
+    gmail.focus({preventScroll:true});
+    gmail.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
+  });
+  gmail?.addEventListener('click', () => {
+    const message = prepare();
+    if (!message) return;
+    // Le gestionnaire mailto de ChromeOS peut perdre les champs du brouillon.
+    const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(recipient)
+      + '&su=' + encodeURIComponent(message.subject) + '&body=' + encodeURIComponent(message.body);
+    status.textContent = 'Vérifiez votre brouillon dans Gmail. Si rien ne s’ouvre, copiez votre demande.';
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+  mailto?.addEventListener('click', () => {
+    const message = prepare();
+    if (message) openMailApp(message);
   });
   document.getElementById('devis-copy')?.addEventListener('click', async () => {
-    if (!form || !checkFields()) return;
-    const { subject, body } = buildMessage();
-    const full = 'Destinataire : net.elo@icloud.com\nObjet : ' + subject + '\n\n' + body;
-    if (preview && previewText) { preview.hidden = false; previewText.value = full; }
+    const message = prepare();
+    if (!message) return;
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard not available');
-      await navigator.clipboard.writeText(full);
-      if (status) status.textContent = 'Demande copiée. Collez-la dans votre messagerie puis envoyez-la.';
+      await navigator.clipboard.writeText(message.full);
+      if (!preview.hidden) status.textContent = 'Demande copiée. Collez le texte dans votre messagerie et vérifiez le destinataire et l’objet.';
     } catch {
-      previewText?.focus();
-      previewText?.select();
-      if (status) status.textContent = 'Texte affiché ci-dessous : copiez-le depuis la zone de texte.';
+      if (preview.hidden) return;
+      previewText.focus();
+      previewText.select();
+      status.textContent = 'Copiez le texte sélectionné et collez-le dans votre messagerie.';
     }
   });
 })();
