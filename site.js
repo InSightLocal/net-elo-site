@@ -127,8 +127,6 @@
   const status = document.getElementById('devis-status');
   const preview = document.getElementById('devis-preview');
   const previewText = document.getElementById('devis-preview-text');
-  const gmail = document.getElementById('devis-gmail');
-  const mailto = document.getElementById('devis-mailto');
   const recipient = form.action.slice('mailto:'.length);
   const buildMessage = () => {
     const data = new FormData(form);
@@ -200,47 +198,23 @@
     field.addEventListener('input', onEdit);
     field.addEventListener('change', onEdit);
   });
-  const prepare = () => {
-    if (!checkFields()) return null;
-    const message = buildMessage();
-    previewText.value = message.full;
-    preview.hidden = false;
-    return message;
-  };
-  const openMailApp = message => {
-    status.textContent = 'Si le message est vide, utilisez « Copier ma demande ».';
-    window.location.href = form.action + '?subject=' + encodeURIComponent(message.subject)
-      + '&body=' + encodeURIComponent(message.body.replace(/\n/g, '\r\n'));
-  };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const message = prepare();
-    if (!message) return;
-    // L’ancienne page peut encore être en cache sans les deux boutons.
-    if (!gmail || !mailto) return openMailApp(message);
-    status.textContent = 'Choisissez votre messagerie, puis vérifiez le message avant de l’envoyer.';
-    gmail.focus({preventScroll:true});
-    gmail.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
-  });
-  gmail?.addEventListener('click', () => {
-    const message = prepare();
-    if (!message) return;
-    // Le gestionnaire mailto de ChromeOS peut perdre les champs du brouillon.
-    const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(recipient)
-      + '&su=' + encodeURIComponent(message.subject) + '&body=' + encodeURIComponent(message.body);
-    status.textContent = 'Vérifiez votre brouillon dans Gmail. Si rien ne s’ouvre, copiez votre demande.';
-    window.open(url, '_blank', 'noopener,noreferrer');
-  });
-  mailto?.addEventListener('click', () => {
-    const message = prepare();
-    if (message) openMailApp(message);
+    if (!checkFields()) return;
+    const { subject, body } = buildMessage();
+    status.textContent = 'Vérifiez votre e-mail avant de l’envoyer. Si rien ne s’ouvre ou si le message est vide, utilisez « Copier ma demande ».';
+    // Ouvrir la messagerie directement pendant le geste de l’utilisateur.
+    window.location.href = form.action + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
   });
   document.getElementById('devis-copy')?.addEventListener('click', async () => {
-    const message = prepare();
-    if (!message) return;
+    if (!checkFields()) return;
+    const { full } = buildMessage();
+    previewText.value = full;
+    preview.hidden = false;
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard not available');
-      await navigator.clipboard.writeText(message.full);
+      await navigator.clipboard.writeText(full);
       if (!preview.hidden) status.textContent = 'Demande copiée. Collez le texte dans votre messagerie et vérifiez le destinataire et l’objet.';
     } catch {
       if (preview.hidden) return;
