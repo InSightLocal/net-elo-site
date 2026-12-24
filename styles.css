@@ -256,3 +256,44 @@ footer .social-links svg{display:block;width:23px;height:23px}
 .testimonial-card blockquote p{margin:0}
 .testimonial-card figcaption{color:var(--muted);font-size:.92rem}
 .testimonial-card a{display:inline-block;text-decoration:underline;text-underline-offset:.18em;padding:8px 0}
+
+/* Net Élo – ligne éditoriale : accents sobres, sans animation ni nouvelles dépendances. */
+.editorial-tagline {
+  margin: 1.15rem 0 .75rem;
+  padding-left: 1rem;
+  border-left: 3px solid #a95053;
+  font: 600 clamp(1.22rem, 2.2vw, 1.65rem)/1.32 Georgia, "Times New Roman", serif;
+  color: var(--wine);
+}
+#services .card { position: relative; }
+#services .card::before {
+  content: "";
+  position: absolute;
+  inset: 0 24px auto;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--wine), #bd7976, #ebc8af);
+}
+.editorial-tip-section { padding-top: 40px; padding-bottom: 40px; }
+.editorial-tip {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+  background: linear-gradient(120deg, #f8ece5, var(--cream));
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--wine);
+  border-radius: 26px;
+  padding: clamp(20px, 4vw, 36px);
+}
+.editorial-tip-photo { min-width: 0; overflow: hidden; border-radius: 17px; }
+.editorial-tip-photo img { display: block; width: 100%; height: auto; }
+.editorial-tip-copy { min-width: 0; }
+.editorial-tip-copy .kicker { color: var(--wine); margin: 0; }
+.editorial-tip-copy h2 { font-size: clamp(1.6rem, 3vw, 2.55rem); }
+.editorial-tip-copy .text-link { display: inline-flex; min-height: 44px; align-items: center; flex-wrap: wrap; gap: .3em; }
+.editorial-tip-more { margin: .25rem 0 0; }
+@media (max-width: 700px) {
+  .editorial-tip { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .editorial-tip-section { padding-top: 25px; padding-bottom: 25px; }
+}
