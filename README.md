@@ -14,7 +14,7 @@ Pages de transparence : `mentions-legales.html`, `confidentialite.html`, `cookie
 - Formulaire de devis sur `contact.html` : prépare un **courriel à envoyer volontairement** ou copie le texte. Il n'envoie pas automatiquement une demande à un serveur.
 - Google Analytics 4 est chargé **uniquement après consentement** (script `site.js` / identifiant `site-config.js`). Les préférences sont accessibles via `cookies.html`. Ne pas installer de nouveaux traceurs sans revoir les informations RGPD.
 - Bandeau mobile appel/devis conservé.
-- Tarifs indiqués à titre commercial selon devis : 25 €/h en régulier jusqu’au 31 décembre 2026, puis 26 €/h dès le 1er janvier 2027 ; 28 €/h en ponctuel à Clermont et alentours proches ; 30 €/h hors secteur proche lorsque l’intervention est réalisable ; majoration de 5 €/h les jours fériés ; lavage de vitres minimum 50 € sur devis. Crédit d’impôt SAP 50 % **sous conditions** ; ne pas promettre l'avance immédiate comme systématique.
+- Tarifs indiqués à titre commercial selon devis : 25 €/h en régulier jusqu’au 31 décembre 2026, puis 26 €/h dès le 1er janvier 2027 ; 28 €/h en ponctuel à Clermont et alentours proches ; 30 €/h hors secteur proche lorsque l’intervention est réalisable ; majoration de 5 €/h les jours fériés ; lavage de vitres minimum 50 € sur devis. Crédit d’impôt SAP 50 % **sous conditions** ; avance immédiate Urssaf proposée à titre facultatif, sous réserve d’éligibilité et d’activation.
 
 ## Performances
 
