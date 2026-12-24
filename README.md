@@ -1,6 +1,6 @@
-# Site Net Elo — net-elo.fr
+# Site Net Élo — net-elo.fr
 
-Site vitrine statique de **Net Elo (Élodie Massin E.I.)**, publié via GitHub Pages depuis le dépôt `InSightLocal/net-elo-site` sur `main`.
+Site vitrine statique de **Net Élo (Élodie Massin E.I.)**, publié via GitHub Pages depuis le dépôt `InSightLocal/net-elo-site` sur `main`.
 
 ## Contenu
 

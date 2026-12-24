@@ -297,3 +297,16 @@ footer .social-links svg{display:block;width:23px;height:23px}
   .editorial-tip { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .editorial-tip-section { padding-top: 25px; padding-bottom: 25px; }
 }
+
+/* Réassurance et lisibilité des informations commerciales. */
+.rate-example{background:#fff;border:1px solid var(--line);border-left:4px solid var(--wine);border-radius:16px;padding:16px;color:var(--ink);font-size:.95rem}
+.review-score{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin:0 auto 24px;color:var(--ink)}
+.review-score strong{font:700 clamp(2.2rem,4vw,3rem)/1.1 Georgia,serif;color:var(--wine)}
+.review-score span{font-size:.92rem;color:var(--muted)}
+.review-score a{min-height:44px;display:inline-flex;align-items:center;gap:5px}
+.home-testimonials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-testimonials .testimonial-card{width:100%;margin:0;padding:24px;min-width:0}
+.home-testimonials .testimonial-copy,.home-testimonials blockquote{font-size:1.12rem}
+.google-review-panel .reviews-actions{margin-top:24px}
+@media(min-width:951px){.about-grid{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr)}}
+@media(max-width:850px){.home-testimonials{grid-template-columns:minmax(0,1fr)}}

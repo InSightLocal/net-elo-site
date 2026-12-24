@@ -1,12 +1,12 @@
-# Net Elo
+# Net Élo
 
-> Net Elo est l'entreprise individuelle d'Élodie Massin, spécialisée dans l'aide ménagère, l'entretien du domicile et le lavage de vitres à Clermont (Oise) et dans les communes proches.
+> Net Élo est l'entreprise individuelle d'Élodie Massin, spécialisée dans l'aide ménagère, l'entretien du domicile et le lavage de vitres à Clermont (Oise) et dans les communes proches.
 
 Site officiel : https://net-elo.fr/
 Langue : français (France)
 
 ## Identité
-- Nom commercial : Net Elo
+- Nom commercial : Net Élo
 - Entreprise : Élodie Massin E.I.
 - Activité : aide ménagère à domicile, entretien du logement, ménage ponctuel, lavage de vitres
 - Zone principale : Clermont (60600), Oise, France
@@ -16,10 +16,10 @@ Langue : français (France)
 - Déclaration SAP : SAP902233048
 
 ## Positionnement
-Net Elo intervient exclusivement auprès des particuliers à leur domicile ; les prestations de nettoyage de locaux professionnels ne sont pas proposées.
+Net Élo intervient exclusivement auprès des particuliers à leur domicile ; les prestations de nettoyage de locaux professionnels ne sont pas proposées.
 
 ## Secteur
-Net Elo intervient principalement à Clermont et étudie les demandes dans les communes proches, notamment Agnetz, Fitz-James, Breuil-le-Sec, Breuil-le-Vert, Neuilly-sous-Clermont, Bailleval, Nointel et Cambronne-lès-Clermont. La faisabilité dépend de l'adresse, de la prestation et du planning.
+Net Élo intervient principalement à Clermont et étudie les demandes dans les communes proches, notamment Agnetz, Fitz-James, Breuil-le-Sec, Breuil-le-Vert, Neuilly-sous-Clermont, Bailleval, Nointel et Cambronne-lès-Clermont. La faisabilité dépend de l'adresse, de la prestation et du planning.
 
 ## Prestations
 - Aide ménagère et ménage régulier à domicile
@@ -61,7 +61,7 @@ Source : https://net-elo.fr/sap.html
 - Élodie Massin réalise personnellement les prestations.
 - Les tarifs publiés sur le site sont indicatifs et chaque prestation fait l'objet d'un devis personnalisé.
 - Les conditions fiscales sont celles de la réglementation en vigueur et peuvent dépendre de la situation du client.
-- Les avis clients sont consultables sur la fiche Google de Net Elo.
+- Les avis clients sont consultables sur la fiche Google de Net Élo.
 
 ## Blog et conseils d’entretien
 - [Blog Net Élo](https://net-elo.fr/blog/) : articles pratiques et actualités.
