@@ -70,6 +70,15 @@ for js_path in ROOT.rglob("*.js"):
         if re.search(pattern, source, re.I):
             failures.append(f"{js_path.name}: construction JavaScript interdite ({label})")
 
+def unique_json_object(pairs):
+    """Reject duplicate properties, including nested JSON-LD objects."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Propriété JSON-LD en double : {key}")
+        result[key] = value
+    return result
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -117,7 +126,7 @@ class Page(HTMLParser):
         if self._script: self._buffer.append(data)
     def handle_endtag(self, tag):
         if tag == "script" and self._script:
-            try: self.jsonld.append(json.loads("".join(self._buffer)))
+            try: self.jsonld.append(json.loads("".join(self._buffer), object_pairs_hook=unique_json_object))
             except Exception as exc: failures.append(f"JSON-LD invalide: {exc}")
             self._script = False
 
