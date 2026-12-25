@@ -115,7 +115,7 @@
     }
   });
 
-  // Préparation locale. Seul un choix explicite ouvre la messagerie.
+  // Envoi explicite vers Formspark. La copie locale reste disponible en secours.
   const form = document.getElementById('devis-form');
   if (!form) return;
   const prestation = document.getElementById('devis-prestation');
@@ -127,7 +127,10 @@
   const status = document.getElementById('devis-status');
   const preview = document.getElementById('devis-preview');
   const previewText = document.getElementById('devis-preview-text');
-  const recipient = form.action.slice('mailto:'.length);
+  const recipient = 'net.elo@icloud.com';
+  const submitButton = form.querySelector('button[type=submit]');
+  const copyButton = document.getElementById('devis-copy');
+  let sending = false;
   const buildMessage = () => {
     const data = new FormData(form);
     const val = name => String(data.get(name) || '').trim();
@@ -146,7 +149,7 @@
   };
   // Conserver la validation HTML si le JavaScript est désactivé.
   const fields = Array.from(form.querySelectorAll('input, select, textarea'))
-    .filter(field => field.willValidate);
+    .filter(field => field.willValidate && !field.hidden);
   form.noValidate = true;
   const clearError = field => {
     const id = field.id + '-error';
@@ -159,11 +162,11 @@
   };
   const errorFor = field => {
     const validity = field.validity;
-    if (validity.valueMissing) return field.tagName === 'SELECT'
+    if (validity.valueMissing || (field.required && !field.value.trim())) return field.tagName === 'SELECT'
       ? 'Choisissez une prestation.' : 'Ce champ est obligatoire.';
     if (validity.typeMismatch && field.type === 'email')
       return 'Saisissez une adresse e-mail valide, par exemple nom@exemple.fr.';
-    if (validity.tooShort) return 'Ajoutez quelques précisions (au moins 10 caractères).';
+    if (validity.tooShort || (field.id === 'devis-message' && field.value.trim().length < 10)) return 'Ajoutez quelques précisions (au moins 10 caractères).';
     return validity.valid ? '' : 'Vérifiez la valeur saisie dans ce champ.';
   };
   const checkFields = () => {
@@ -183,7 +186,7 @@
       if (!first) first = field;
     });
     if (!first) return true;
-    if (status) status.textContent = 'Vérifiez les champs signalés pour préparer votre demande.';
+    if (status) status.textContent = 'Vérifiez les champs signalés avant d’envoyer votre demande.';
     first.focus({preventScroll:true});
     first.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
     return false;
@@ -198,16 +201,57 @@
     field.addEventListener('input', onEdit);
     field.addEventListener('change', onEdit);
   });
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!checkFields()) return;
-    const { subject, body } = buildMessage();
-    status.textContent = 'Vérifiez votre e-mail avant de l’envoyer. Si rien ne s’ouvre ou si le message est vide, utilisez « Copier ma demande ».';
-    // Ouvrir la messagerie directement pendant le geste de l’utilisateur.
-    window.location.href = form.action + '?subject=' + encodeURIComponent(subject)
-      + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
+    if (sending || !checkFields()) return;
+    const data = new FormData(form);
+    const payload = {};
+    for (const key of ['nom', 'email', 'commune', 'telephone', 'prestation', 'frequence', 'message', '_honeypot']) {
+      payload[key] = String(data.get(key) || '').trim();
+    }
+    payload._language = 'fr';
+    payload._email = { subject: 'Nouvelle demande de devis Net Élo' };
+    sending = true;
+    submitButton.disabled = true;
+    copyButton.disabled = true;
+    fields.forEach(field => { field.disabled = true; });
+    preview.hidden = true;
+    status.textContent = 'Envoi de votre demande en cours…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+        credentials: 'omit',
+        redirect: 'error'
+      });
+      if (response.status === 402 || response.status === 403) {
+        status.textContent = 'La demande n’a pas été acceptée. Vous pouvez la copier et l’envoyer par e-mail ou appeler Élodie.';
+        return;
+      }
+      if (response.status !== 200 || !response.headers.get('content-type')?.includes('application/json')) {
+        throw new Error('Envoi non confirmé');
+      }
+      const result = await response.json();
+      if (!result || result.message !== payload.message) throw new Error('Envoi non confirmé');
+      form.reset();
+      previewText.value = '';
+      status.textContent = 'Merci ! Votre demande a bien été transmise. Élodie pourra vous répondre à l’adresse indiquée.';
+    } catch {
+      status.textContent = 'Impossible de confirmer la transmission. Votre saisie est conservée. Avant de renvoyer votre demande, contactez-moi par téléphone ou par e-mail pour éviter un doublon.';
+    } finally {
+      clearTimeout(timeout);
+      sending = false;
+      fields.forEach(field => { field.disabled = false; });
+      submitButton.disabled = false;
+      copyButton.disabled = false;
+      status.focus();
+    }
   });
-  document.getElementById('devis-copy')?.addEventListener('click', async () => {
+  copyButton?.addEventListener('click', async () => {
     if (!checkFields()) return;
     const { full } = buildMessage();
     previewText.value = full;
