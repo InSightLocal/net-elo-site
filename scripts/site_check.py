@@ -145,6 +145,8 @@ for path in HTMLS:
     if re.search(r"\son[a-z]+\s*=", html, re.I): failures.append(f"{path.name}: gestionnaire événement inline interdit")
     if re.search(r"(?:src|href)=[\\\"\\\']http://", html, re.I): failures.append(f"{path.name}: ressource HTTP non chiffrée")
     expected_csp = "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self'; frame-src 'none'; form-action mailto:; manifest-src 'self'"
+    if name == 'contact.html':
+        expected_csp = expected_csp.replace('https://*.google.com; font-src', 'https://*.google.com https://submit-form.com; font-src').replace('form-action mailto:;', 'form-action https://submit-form.com;')
     if page.csp != [expected_csp]:
         failures.append(f"{name}: CSP manquante ou différente")
     if page.referrer != ["strict-origin-when-cross-origin"]:
@@ -155,7 +157,7 @@ for path in HTMLS:
         if not resource or urlsplit(resource).scheme or urlsplit(resource).netloc or not (ROOT / resolve_local(name, resource)).is_file():
             failures.append(f"{name}: ressource locale manquante ou distante {resource}")
     for form in page.forms:
-        if name != "contact.html" or form.get("action") != "mailto:net.elo@icloud.com" or form.get("method", "").lower() != "post":
+        if name != "contact.html" or form.get("action") != "https://submit-form.com/GfTJjlP52" or form.get("method", "").lower() != "post":
             failures.append(f"{name}: formulaire non autorisé")
     if name == "contact.html" and len(page.forms) != 1:
         failures.append("contact.html : formulaire de devis absent ou dupliqué")
