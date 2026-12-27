@@ -37,10 +37,12 @@ Net Élo intervient principalement à Clermont et étudie les demandes dans les 
 - Lavage de vitres : forfait minimum 50 €, sur devis selon les vitrages et leur accessibilité.
 - La zone tarifaire est confirmée selon l’adresse exacte ; la liste des communes ne garantit pas le tarif de proximité.
 - Déplacement, matériel et produits standards inclus selon les conditions du devis ; aspirateur et, si nécessaire, marchepied adapté à prévoir par le client.
+- Les gros débarras, nettoyages de fin de chantier, travaux spécialisés ou interventions nécessitant un accès non sécurisé ne sont pas inclus dans les prestations de ménage courant ou de lavage de vitres. Les tâches sont convenues avant le devis.
+- Simulateur de budget ménage : https://net-elo.fr/#simulateur (durée, type, secteur, date et jours fériés).
 - Source des tarifs : https://net-elo.fr/#tarifs
 
 ## Services à la personne
-Les prestations éligibles réalisées à domicile peuvent ouvrir droit à un crédit d'impôt de 50 % des dépenses effectivement supportées, selon les conditions fiscales en vigueur. Net Élo propose également l’avance immédiate de l’Urssaf à titre facultatif, sous réserve d’éligibilité et d’activation.
+Les prestations éligibles réalisées à domicile peuvent ouvrir droit à un crédit d'impôt de 50 % des dépenses effectivement supportées, selon les conditions fiscales en vigueur. L’Avance immédiate de l’Urssaf est active chez Net Élo. Elle est facultative, réservée aux clients éligibles et nécessite une inscription suivie de l’activation de votre compte Urssaf. Mentionnez votre souhait au devis ; Élodie effectue l’inscription et le client active son compte Urssaf. Détails : https://net-elo.fr/sap.html#avance-immediate.
 
 Source officielle : https://www.servicesalapersonne.gouv.fr/je-suis-un-particulier/services-la-personne-les-avantages-fiscaux-et-sociaux-et-les-aides-pour-les
 

@@ -310,3 +310,35 @@ footer .social-links svg{display:block;width:23px;height:23px}
 .google-review-panel .reviews-actions{margin-top:24px}
 @media(min-width:951px){.about-grid{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr)}}
 @media(max-width:850px){.home-testimonials{grid-template-columns:minmax(0,1fr)}}
+
+/* Le simulateur est local, sans formulaire ni collecte. */
+.price-simulator{margin:24px 0;padding:clamp(18px,3vw,26px)}
+.price-simulator[hidden]{display:none}
+.price-simulator h2{margin:0 0 10px;font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.price-simulator p{margin:10px 0}
+.sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.sim-grid label{display:flex;flex-direction:column;gap:6px;min-width:0;font-weight:650;font-size:.95rem;color:var(--ink)}
+.sim-grid select{width:100%;min-width:0;padding:10px 12px;border:1px solid #9c8175;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:400;min-height:44px}
+.sim-holiday{display:flex;align-items:center;gap:10px;font-size:.95rem;margin-bottom:16px}
+.sim-holiday input{width:20px;height:20px;accent-color:var(--wine);flex:none}
+.sim-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.sim-results>div{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--cream)}
+.sim-results>div:last-child{background:var(--wine);border-color:var(--wine);color:#fff}
+.sim-results span{font-size:.92rem;font-weight:650}
+.sim-results strong{font-size:clamp(1.3rem,3vw,1.8rem);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.sim-results small{font-size:.87rem}
+.price-simulator .btn{width:100%;white-space:normal;text-align:center;margin-top:8px}
+.scope-exclusions{margin-top:20px;padding:18px;background:var(--cream);border:1px solid var(--line);border-left:4px solid var(--wine);border-radius:14px;color:var(--ink)}
+.scope-exclusions h3{margin:0 0 8px;color:var(--wine);font-size:1.12rem}
+.scope-exclusions p{margin:0}
+.sector-communes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:20px 0}
+.sector-communes a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 12px;background:var(--cream);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--wine);font-weight:600;overflow-wrap:anywhere}
+.sector-communes a:hover{text-decoration:underline}
+.blog-portrait{margin:0 0 24px}
+.blog-portrait img{display:block;width:100%;max-width:650px;height:auto;border-radius:14px}
+.blog-portrait figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+@media(max-width:540px){.sim-grid,.sim-results,.sector-communes{grid-template-columns:1fr}}
+.rates-grid>.price-simulator{grid-column:1/-1;margin:0}
+.rates-grid>.price-simulator .sim-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.rates-grid>.price-simulator .sim-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.rates-grid>.price-simulator .sim-grid{grid-template-columns:1fr}}

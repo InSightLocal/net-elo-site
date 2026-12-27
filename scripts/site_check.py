@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from posixpath import normpath
 import json
+from html import unescape
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -266,6 +267,38 @@ if len(people) != 1 or any(people[0].get(k) != about_person.get(k) for k in ("@i
     failures.append("JSON-LD : identité Élodie incohérente entre accueil et à propos")
 if not people or home.get("founder", {}).get("@id") != people[0].get("@id"):
     failures.append("JSON-LD : lien fondatrice absent")
+
+# Verify the actual displayed FAQ, not merely valid JSON-LD.
+def visible_text(markup):
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", markup))).strip()
+
+for filename, pattern in (
+    ("index.html", r'<article class="answer-card">\s*<h3>(.*?)</h3>\s*<p>(.*?)</p>'),
+    ("faq.html", r'<details(?: open)?><summary>(.*?)</summary><p>(.*?)</p></details>'),
+):
+    markup = (ROOT / filename).read_text(encoding="utf-8")
+    questions = [(visible_text(q), visible_text(a)) for q, a in re.findall(pattern, markup, re.S)]
+    faq = next((j for j in parsed[filename].jsonld if j.get("@type") == "FAQPage"), {})
+    structured = [(q.get("name"), q.get("acceptedAnswer", {}).get("text")) for q in faq.get("mainEntity", [])]
+    if not questions or questions != structured:
+        failures.append(f"{filename}: FAQ visible différente du JSON-LD")
+
+# No public storefront: the advertised Mon–Fri hours are telephone contact hours.
+hours = home.get("contactPoint", {}).get("hoursAvailable", [])
+if (not hours or hours[0].get("opens") != "08:00" or hours[0].get("closes") != "18:00"
+        or set(hours[0].get("dayOfWeek", [])) != {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday"}):
+    failures.append("Accueil : horaires d’appel structurés incorrects")
+area = {x.get("name") for x in home.get("areaServed", [])}
+for filename in ("aide-menagere.html", "vitres.html", "sap.html", "secteur-intervention.html"):
+    item = next((j for j in parsed[filename].jsonld if j.get("@type") == "Service"), {})
+    if {x.get("name") for x in item.get("areaServed", [])} != area:
+        failures.append(f"{filename}: communes structurées différentes de l’accueil")
+
+for filename in ("index.html", "aide-menagere.html"):
+    needed = {"simulateur", "sim-hours", "sim-service", "sim-zone", "sim-period",
+              "sim-holiday", "sim-gross", "sim-net", "sim-quote"}
+    if not needed <= parsed[filename].ids:
+        failures.append(f"{filename}: simulateur incomplet")
 
 if re.search(r"(?:lavage de vitres|vitres)[^\n]{0,100}(?:à partir de|dès)\s*30\s*€", joined, re.I): failures.append("Ancien tarif vitres 30 € détecté")
 for retired in (

@@ -171,6 +171,38 @@
     if (!document.hidden) syncConsent();
   });
 
+  // Simulateur local : aucune requête, stockage ou collecte depuis ce bloc.
+  const simulator = document.getElementById('simulateur');
+  if (simulator) {
+    const hours = document.getElementById('sim-hours');
+    const service = document.getElementById('sim-service');
+    const zone = document.getElementById('sim-zone');
+    const period = document.getElementById('sim-period');
+    const holiday = document.getElementById('sim-holiday');
+    const money = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+    const dateParis = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris',
+      year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const date = Object.fromEntries(dateParis.map(part => [part.type, part.value]));
+    if (Number(date.year) >= 2027) {
+      period.value = '2027';
+      period.querySelector('option[value="2026"]').remove();
+    } else period.value = '2026';
+    const updateEstimate = () => {
+      const rate = (zone.value === 'hors' ? 30 : service.value === 'ponctuel' ? 28 :
+        period.value === '2026' ? 25 : 26) + (holiday.checked ? 5 : 0);
+      const gross = Number(hours.value) * rate;
+      document.getElementById('sim-rate').textContent = money.format(rate) + ' / h';
+      document.getElementById('sim-gross').textContent = money.format(gross);
+      document.getElementById('sim-net').textContent = money.format(gross / 2);
+      const quoteLink = document.getElementById('sim-quote');
+      quoteLink.href = '/contact.html?prestation=' + (service.value === 'ponctuel' ? 'ponctuel' : 'regulier') + '#formulaire-devis';
+      quoteLink.textContent = service.value === 'ponctuel' ? 'Demander un devis ménage ponctuel' : 'Demander un devis ménage régulier';
+    };
+    [hours, service, zone, period, holiday].forEach(field => field.addEventListener('change', updateEstimate));
+    updateEstimate();
+    simulator.hidden = false;
+  }
+
   // Envoi explicite vers Formspark. La copie locale reste disponible en secours.
   const form = document.getElementById('devis-form');
   if (!form) return;
@@ -179,6 +211,8 @@
     const source = new URLSearchParams(location.search).get('prestation');
     if (source === 'menage') prestation.value = 'Ménage à préciser';
     if (source === 'vitres') prestation.value = 'Lavage de vitres';
+    if (source === 'regulier') prestation.value = 'Ménage régulier';
+    if (source === 'ponctuel') prestation.value = 'Ménage ponctuel';
   }
   const status = document.getElementById('devis-status');
   const preview = document.getElementById('devis-preview');
