@@ -1,0 +1,108 @@
+name: Formspark - Net Elo 90 jours
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      appliquer:
+        description: 'Supprimer les demandes reçues depuis au moins 90 jours'
+        required: true
+        default: false
+        type: boolean
+
+permissions: {}
+concurrency:
+  group: net-elo-formspark-retention
+  cancel-in-progress: false
+
+jobs:
+  retention:
+    if: github.repository == 'InSightLocal/net-elo-site' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Vérifier les échéances sans publier de données clients
+        env:
+          FORMSPARK_TOKEN: ${{ secrets.FORMSPARK_TOKEN }}
+          MODE: ${{ (github.event_name == 'schedule' || inputs.appliquer == true) && 'apply' || 'simulate' }}
+        run: |
+          python3 -I - <<'PY'
+          import json, os, re, sys, time
+          from datetime import datetime, timedelta, timezone
+          from urllib.parse import urlencode
+          from urllib.request import build_opener, HTTPRedirectHandler, Request
+          from urllib.error import HTTPError, URLError
+          
+          FORM = 'GfTJjlP52'
+          BASE = 'https://api.formspark.io/public/v1/'
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          
+          def request(path, method='GET'):
+              req = Request(BASE + path, method=method, headers={
+                  'Authorization': 'Bearer ' + os.environ['FORMSPARK_TOKEN'],
+                  'Accept': 'application/json'})
+              for attempt in range(3):
+                  try:
+                      with build_opener(NoRedirect).open(req, timeout=20) as res:
+                          if method == 'GET':
+                              return json.load(res)
+                          return
+                  except HTTPError as exc:
+                      if method == 'DELETE' and exc.code == 404:
+                          return
+                      if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                          sys.exit('Formspark HTTP %d. Vérifier les droits et le service.' % exc.code)
+                      time.sleep(10 * (attempt + 1))
+          
+          def expired(now):
+              cutoff = now - timedelta(days=90)
+              cursor = None
+              seen = set()
+              ids = set()
+              due = []
+              while True:
+                  params = {'limit':100}
+                  if cursor:
+                      params['startingAfter'] = cursor
+                  page = request('forms/' + FORM + '/submissions?' + urlencode(params))
+                  if not isinstance(page['data'], list):
+                      raise ValueError()
+                  for row in page['data']:
+                      uid = row['id']
+                      if row['formId'] != FORM or not re.fullmatch(r'[A-Za-z0-9_-]+', uid):
+                          raise ValueError()
+                      created = datetime.fromisoformat(row['createdAt'].replace('Z','+00:00'))
+                      if created.tzinfo is None or uid in ids:
+                          raise ValueError()
+                      ids.add(uid)
+                      if created <= cutoff:
+                          due.append(uid)
+                  if page['hasMore'] is False:
+                      return due
+                  cursor = page['nextCursor']
+                  if page['hasMore'] is not True or not isinstance(cursor,str) or not cursor or cursor in seen:
+                      raise ValueError()
+                  seen.add(cursor)
+          
+          def run():
+              if not os.getenv('FORMSPARK_TOKEN'):
+                  sys.exit('Secret FORMSPARK_TOKEN absent. Aucun traitement.')
+              now = datetime.now(timezone.utc)
+              due = expired(now)
+              if os.environ.get('MODE') != 'apply':
+                  print('Simulation terminée. Aucune suppression.')
+                  return
+              for uid in due:
+                  request('submissions/' + uid, 'DELETE')
+              if due and set(due).intersection(expired(now)):
+                  sys.exit('Suppression non confirmée. Vérifier Formspark.')
+              print('Contrôle terminé.')
+          
+          if __name__ == '__main__':
+              try:
+                  run()
+              except Exception:
+                  sys.exit('Échec du contrôle Formspark. Vérifier le service et le format des réponses.')
+          PY
