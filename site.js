@@ -52,8 +52,39 @@
   const banner = document.getElementById('cookie-banner');
   let analyticsLoaded = false;
   let cookieTrigger = null;
-  const readConsent = () => { try { return localStorage.getItem(STORAGE_KEY); } catch { return null; } };
-  const saveConsent = (value) => { try { localStorage.setItem(STORAGE_KEY, value); } catch { /* navigateur privé */ } };
+  // Six mois calendaires depuis le choix, sans prolongation à chaque visite.
+  const expiryFor = timestamp => {
+    const date = new Date(timestamp);
+    const day = date.getDate();
+    date.setMonth(date.getMonth() + 7, 0);
+    date.setDate(Math.min(day, date.getDate()));
+    return date.getTime();
+  };
+  let consentTimer;
+  let sessionChoice = null;
+  const readConsent = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const record = JSON.parse(raw);
+      const now = Date.now();
+      if (['accepted', 'refused'].includes(record?.value) &&
+          Number.isSafeInteger(record.chosenAt) && record.chosenAt <= now &&
+          Number.isSafeInteger(record.expiresAt) && record.expiresAt > now &&
+          record.expiresAt <= record.chosenAt + 185 * 86400000) return record;
+    } catch { /* Ancien format sans date ou stockage indisponible. */ }
+    return null;
+  };
+  const saveConsent = value => {
+    const chosenAt = Date.now();
+    const record = { value, chosenAt, expiresAt: expiryFor(chosenAt) };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+      sessionChoice = null;
+    } catch { sessionChoice = record; }
+    activeChoice = value + ':' + chosenAt;
+    scheduleExpiry(record);
+  };
   const showBanner = () => {
     if (!banner) return;
     banner.hidden = false;
@@ -64,8 +95,9 @@
     document.body.classList.remove('cookie-open');
   };
   const loadAnalytics = () => {
-    if (analyticsLoaded || !measurementId) return;
+    if (!measurementId) return;
     window[disableKey] = false;
+    if (analyticsLoaded) return;
     analyticsLoaded = true;
     const script = document.createElement('script');
     script.async = true;
@@ -102,17 +134,41 @@
       document.getElementById('cookie-refuse')?.focus();
     });
   });
-  const saved = readConsent();
-  if (saved === 'accepted') { hideBanner(); loadAnalytics(); }
-  else { stopAnalytics(); if (saved === 'refused') hideBanner(); else showBanner(); }
-  // Respecter également un refus effectué dans un autre onglet ouvert.
-  window.addEventListener('storage', event => {
-    if (event.key === STORAGE_KEY && event.newValue !== 'accepted') {
-      stopAnalytics();
-      if (analyticsLoaded) window.location.reload();
-      else if (event.newValue === 'refused') hideBanner();
-      else showBanner();
+  // Les minuteurs du navigateur sont limités à environ 24 jours.
+  function scheduleExpiry(record) {
+    clearTimeout(consentTimer);
+    if (record) consentTimer = setTimeout(syncConsent,
+      Math.max(0, Math.min(record.expiresAt - Date.now(), 2147483647)));
+  }
+  let activeChoice;
+  function syncConsent() {
+    if (sessionChoice && sessionChoice.expiresAt <= Date.now()) sessionChoice = null;
+    const record = sessionChoice || readConsent();
+    if (!record) {
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* Stockage bloqué. */ }
     }
+    scheduleExpiry(record);
+    const key = record ? record.value + ':' + record.chosenAt : null;
+    if (activeChoice === key) return;
+    activeChoice = key;
+    const status = document.getElementById('cookie-choice-status');
+    if (status) status.textContent = !record ? '' :
+      (record.value === 'accepted' ? 'Mesure d’audience acceptée.' : 'Mesure d’audience refusée.');
+    if (record) hideBanner();
+    else showBanner();
+    if (record?.value === 'accepted') loadAnalytics();
+    else stopAnalytics();
+  }
+  syncConsent();
+  window.addEventListener('storage', event => {
+    if (event.key === STORAGE_KEY || event.key === null) {
+      sessionChoice = null;
+      syncConsent();
+    }
+  });
+  window.addEventListener('pageshow', syncConsent);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncConsent();
   });
 
   // Envoi explicite vers Formspark. La copie locale reste disponible en secours.
