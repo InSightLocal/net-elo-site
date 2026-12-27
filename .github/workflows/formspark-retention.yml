@@ -1,5 +1,9 @@
 name: Formspark - Net Elo 90 jours
 on:
+  # Contrôler la connexion en lecture seule lors des mises à jour de ce fichier.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/formspark-retention.yml']
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
@@ -24,7 +28,7 @@ jobs:
       - name: Vérifier les échéances sans publier de données clients
         env:
           FORMSPARK_TOKEN: ${{ secrets.FORMSPARK_TOKEN }}
-          MODE: ${{ (github.event_name == 'schedule' || inputs.appliquer == true) && 'apply' || 'simulate' }}
+          MODE: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.appliquer == true)) && 'apply' || 'simulate' }}
         run: |
           python3 -I - <<'PY'
           import json, os, re, sys, time
