@@ -15,7 +15,7 @@ BLOG_HTMLS = sorted((ROOT / "blog").glob("*.html"))
 HTMLS = sorted(ROOT.glob("*.html")) + BLOG_HTMLS
 KNOWN_INDEXABLE = {
     "index.html", "aide-menagere.html", "vitres.html", "sap.html",
-    "a-propos.html", "faq.html", "contact.html", "secteur-intervention.html", "plan-du-site.html", "accessibilite.html",
+    "a-propos.html", "faq.html", "contact.html", "secteur-intervention.html", "plan-du-site.html", "accessibilite.html", "mentions-legales.html",
 }
 KNOWN_INDEXABLE.update(p.relative_to(ROOT).as_posix() for p in BLOG_HTMLS)
 failures = []
@@ -198,6 +198,15 @@ if len(locations) != len(set(locations)):
     failures.append("Sitemap : URL dupliquée")
 if set(locations) != expected_locations:
     failures.append(f"Sitemap différent des pages indexables : {set(locations)^expected_locations}")
+# Visitors must be able to find both indexable and utility pages from the plan.
+plan_targets = {resolve_local("plan-du-site.html", href) for href in parsed["plan-du-site.html"].hrefs if not urlsplit(href).scheme and not urlsplit(href).netloc}
+if not (KNOWN_INDEXABLE | {"cgu.html", "confidentialite.html", "cookies.html"}) <= plan_targets:
+    failures.append("Plan du site incomplet")
+if "index.html" in parsed["plan-du-site.html"].hrefs:
+    failures.append("Plan du site : lien accueil non canonique")
+for name in ("cgu.html", "confidentialite.html", "cookies.html"):
+    if "noindex" not in parsed[name].robots:
+        failures.append(f"{name}: noindex attendu")
 for file in ("hero-interieur.webp","hero-interieur-mobile.webp","logo-net-elo.webp",
              "logo-sap-credit.webp","illustration-aide-menagere.webp",
              "illustration-lavage-vitres.webp"):
