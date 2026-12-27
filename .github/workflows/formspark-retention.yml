@@ -46,7 +46,7 @@ jobs:
           def request(path, method='GET'):
               req = Request(BASE + path, method=method, headers={
                   'Authorization': 'Bearer ' + os.environ['FORMSPARK_TOKEN'],
-                  'Accept': 'application/json'})
+                  'User-Agent': 'Net-Elo-Retention/1.1 (+https://net-elo.fr/confidentialite.html)', 'Accept': 'application/json'})
               for attempt in range(3):
                   try:
                       with build_opener(NoRedirect).open(req, timeout=20) as res:
@@ -54,6 +54,14 @@ jobs:
                               return json.load(res)
                           return
                   except HTTPError as exc:
+                      if exc.code == 403:
+                          print('Diagnostic : accès refusé pour ' + ('lecture' if method == 'GET' else 'suppression'))
+                          if exc.headers.get_content_type() in ('application/json','application/problem+json'):
+                              reason = json.loads(exc.read(16384)).get('code')
+                              if reason in ('insufficient_scope','quota_exceeded','upgrade_required','forbidden'):
+                                  sys.exit('Diagnostic : ' + reason)
+                          else:
+                              print('Diagnostic : refus non JSON')
                       if method == 'DELETE' and exc.code == 404:
                           return
                       if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
