@@ -296,7 +296,7 @@ for filename in ("aide-menagere.html", "vitres.html", "sap.html", "secteur-inter
 
 for filename in ("index.html", "aide-menagere.html"):
     needed = {"simulateur", "sim-hours", "sim-service", "sim-zone", "sim-period",
-              "sim-holiday", "sim-gross", "sim-net", "sim-quote"}
+              "sim-holiday", "sim-gross", "sim-rate", "sim-duration", "sim-net", "sim-quote"}
     if not needed <= parsed[filename].ids:
         failures.append(f"{filename}: simulateur incomplet")
 

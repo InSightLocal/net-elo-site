@@ -192,6 +192,8 @@
         period.value === '2026' ? 25 : 26) + (holiday.checked ? 5 : 0);
       const gross = Number(hours.value) * rate;
       document.getElementById('sim-rate').textContent = money.format(rate) + ' / h';
+      const duration = document.getElementById('sim-duration');
+      if (duration) duration.textContent = 'Durée : ' + Number(hours.value) + ' heures';
       document.getElementById('sim-gross').textContent = money.format(gross);
       document.getElementById('sim-net').textContent = money.format(gross / 2);
       const quoteLink = document.getElementById('sim-quote');
