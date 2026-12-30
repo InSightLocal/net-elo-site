@@ -11,7 +11,7 @@ Pages de transparence : `mentions-legales.html`, `confidentialite.html`, `cookie
 ## Interface, contact et confidentialité
 
 - Menu mobile accessible avec ouverture par bouton et fermeture par touche Échap.
-- Formulaire de devis sur `contact.html` : transmet la demande après un clic explicite via Formspark à net.elo@icloud.com ; copie locale et contact par e-mail/téléphone en secours. Offre gratuite de 250 demandes au total (sans renouvellement automatique), domaine autorisé net-elo.fr, filtre antispam et champ piège. Vérifier le quota régulièrement ; ne pas acheter de crédits sans accord. Supprimer les copies qui ne sont plus nécessaires.
+- Formulaire de devis sur `contact.html` : transmet la demande après un clic explicite via Formspark à net.elo@icloud.com ; copie locale et contact par e-mail/téléphone en secours. Offre gratuite de 250 demandes au total (sans renouvellement automatique), domaine autorisé net-elo.fr, filtre antispam et champ piège. Vérifier le quota régulièrement ; ne pas acheter de crédits sans accord. Supprimer manuellement les demandes Formspark au plus tard 90 jours après leur réception ; supprimer les e-mails et exports locaux au plus tard 90 jours après clôture, hors justificatifs nécessaires. Vérifier régulièrement les échéances. Le workflow `formspark-retention.yml` est désactivé : l’API de lecture a renvoyé `upgrade_required`. Ne pas le réactiver sans accès API valide et test en lecture seule réussi, ni changer d’offre sans accord.
 - Google Analytics 4 est chargé **uniquement après consentement** (script `site.js` / identifiant `site-config.js`). Les préférences sont accessibles via `cookies.html`. Ne pas installer de nouveaux traceurs sans revoir les informations RGPD.
 - Bandeau mobile appel/devis conservé.
 - Tarifs indiqués à titre commercial selon devis : 25 €/h en régulier jusqu’au 31 décembre 2026, puis 26 €/h dès le 1er janvier 2027 ; 28 €/h en ponctuel à Clermont et alentours proches ; 30 €/h hors secteur proche lorsque l’intervention est réalisable ; majoration de 5 €/h les jours fériés ; lavage de vitres minimum 50 € sur devis. Crédit d’impôt SAP 50 % **sous conditions** ; avance immédiate Urssaf proposée à titre facultatif, sous réserve d’éligibilité et d’activation.
@@ -30,7 +30,7 @@ La GitHub Action `.github/workflows/quality.yml` vérifie la syntaxe JS et lance
 
 Une modification du contenu doit être contrôlée dans l'action **pages build and deployment**. Le sitemap et les dates `lastmod` doivent être mis à jour pour les changements significatifs. `.github/workflows/indexnow.yml` informe IndexNow des pages modifiées, mais l'indexation effective n'est jamais garantie.
 
-Les anciens générateurs SEO et d’assets ont été supprimés. Le dépôt ne conserve que les automatisations nécessaires à la validation qualité/sécurité et à IndexNow.
+Les anciens générateurs SEO et d’assets ont été supprimés. Le dépôt conserve les automatisations de validation qualité/sécurité et d’IndexNow, ainsi que le workflow de rétention Formspark actuellement désactivé.
 
 ## Données à vérifier par l'exploitante
 
