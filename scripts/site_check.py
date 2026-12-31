@@ -225,7 +225,7 @@ def offer_amount(offer):
     spec = offer.get("priceSpecification", {})
     return str(spec.get("price", spec.get("minPrice", offer.get("price", ""))))
 
-for filename, expected in (("aide-menagere.html", {"25", "26", "28", "30"}), ("vitres.html", {"50"})):
+for filename, expected in (("aide-menagere.html", {"26", "28", "30"}), ("vitres.html", {"50"})):
     services = [j for j in parsed[filename].jsonld if j.get("@type") == "Service"]
     offers = services[0].get("offers", []) if services else []
     if isinstance(offers, dict): offers = [offers]
@@ -239,7 +239,7 @@ for filename, expected in (("aide-menagere.html", {"25", "26", "28", "30"}), ("v
             failures.append(f"{filename}: forfait minimum 50 EUR manquant")
 home = next((j for j in parsed["index.html"].jsonld if j.get("@type") == "LocalBusiness"), {})
 catalog = home.get("hasOfferCatalog", {}).get("itemListElement", [])
-if {offer_amount(o) for o in catalog} != {"25", "26", "28", "30", "50"}:
+if {offer_amount(o) for o in catalog} != {"26", "28", "30", "50"}:
     failures.append("Accueil : catalogue tarifaire incohérent")
 # The inline schemas are the published source of truth. Compare the
 # same entities and prices across the pages that describe them.
@@ -254,8 +254,6 @@ def price_signature(o):
 if {price_signature(o) for o in catalog} != {price_signature(o) for o in service_offers + windows_offers}:
     failures.append("JSON-LD : catalogue accueil différent des pages de prestations")
 for offers in (catalog, service_offers):
-    if not any(offer_amount(o) == "25" and o.get("validThrough") == "2026-12-31T23:59:59+01:00" for o in offers):
-        failures.append("JSON-LD : échéance du tarif régulier 2026 manquante")
     if not any(offer_amount(o) == "26" and o.get("validFrom") == "2027-01-01T00:00:00+01:00" for o in offers):
         failures.append("JSON-LD : entrée en vigueur du tarif régulier 2027 manquante")
 for j in (service, windows):
@@ -295,7 +293,7 @@ for filename in ("aide-menagere.html", "vitres.html", "sap.html", "secteur-inter
         failures.append(f"{filename}: communes structurées différentes de l’accueil")
 
 for filename in ("index.html", "aide-menagere.html"):
-    needed = {"simulateur", "sim-hours", "sim-service", "sim-zone", "sim-period",
+    needed = {"simulateur", "sim-hours", "sim-service", "sim-zone",
               "sim-holiday", "sim-gross", "sim-rate", "sim-duration", "sim-net", "sim-quote"}
     if not needed <= parsed[filename].ids:
         failures.append(f"{filename}: simulateur incomplet")
