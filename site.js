@@ -177,19 +177,11 @@
     const hours = document.getElementById('sim-hours');
     const service = document.getElementById('sim-service');
     const zone = document.getElementById('sim-zone');
-    const period = document.getElementById('sim-period');
     const holiday = document.getElementById('sim-holiday');
     const money = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
-    const dateParis = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris',
-      year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
-    const date = Object.fromEntries(dateParis.map(part => [part.type, part.value]));
-    if (Number(date.year) >= 2027) {
-      period.value = '2027';
-      period.querySelector('option[value="2026"]').remove();
-    } else period.value = '2026';
     const updateEstimate = () => {
       const rate = (zone.value === 'hors' ? 30 : service.value === 'ponctuel' ? 28 :
-        period.value === '2026' ? 25 : 26) + (holiday.checked ? 5 : 0);
+        26) + (holiday.checked ? 5 : 0);
       const gross = Number(hours.value) * rate;
       document.getElementById('sim-rate').textContent = money.format(rate) + ' / h';
       const duration = document.getElementById('sim-duration');
@@ -200,7 +192,7 @@
       quoteLink.href = '/contact.html?prestation=' + (service.value === 'ponctuel' ? 'ponctuel' : 'regulier') + '#formulaire-devis';
       quoteLink.textContent = service.value === 'ponctuel' ? 'Demander un devis ménage ponctuel' : 'Demander un devis ménage régulier';
     };
-    [hours, service, zone, period, holiday].forEach(field => field.addEventListener('change', updateEstimate));
+    [hours, service, zone, holiday].forEach(field => field.addEventListener('change', updateEstimate));
     updateEstimate();
     simulator.hidden = false;
   }
